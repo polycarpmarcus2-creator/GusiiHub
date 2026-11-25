@@ -8,4 +8,4 @@ export async function getListingTypes(req, res) {
         console.log('Error fetching listing types:', error.message);
         res.status(500).json({ error: 'Could not fetch listing types' });
     }
-}nhjnhnh
+}
