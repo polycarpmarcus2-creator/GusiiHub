@@ -1,3 +1,4 @@
+
 import pool from '../config/db.js';
 
 export async function getAllListings(filters = {}) {
@@ -7,21 +8,16 @@ export async function getAllListings(filters = {}) {
     if (filters.maxRent !== undefined) {
         values.push(filters.maxRent);
         conditions.push(`listings.rent_amount <= $${values.length}`);
+
+
     }
 
- 
-    if(filters.typeId !==undefined){
-        values.push(filters.typeId);
-        conditions.push(`listings.listing_type_id= $${values.length}`);
-    }
-
-
-        if (filters.minRent !== undefined) {
+    if (filters.minRent  !== undefined) {
         values.push(filters.minRent);
-        conditions.push(`listings.rent_amount >= $${values.length}`);
+        conditions.push(`listings.rent_amount <= $${values.length}`)
     }
 
-    let whereClause ='';
+    let whereClause = '';
     if (conditions.length > 0) {
         whereClause = 'WHERE ' + conditions.join(' AND ');
     }
@@ -47,6 +43,7 @@ export async function getAllListings(filters = {}) {
     const result = await pool.query(query, values);
     return result.rows;
 }
+
 
 
 
@@ -78,3 +75,23 @@ export async function getListingById(id) {
     return result.rows[0];
 }
 
+
+export async function createListing(propertyId, listingTypeId, title, description, rentAmount, waterIncluded, waterCost, electricityIncluded, electricityCost) {
+    const query = `
+        INSERT INTO listings (
+            property_id, listing_type_id, title, description, rent_amount,
+            water_included, water_cost, electricity_included, electricity_cost
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        RETURNING
+            id, property_id, listing_type_id, title, description, status,
+            water_included, electricity_included, created_at,
+            rent_amount::float AS rent_amount,
+            water_cost::float AS water_cost,
+            electricity_cost::float AS electricity_cost
+    `;
+
+    const values = [propertyId, listingTypeId, title, description, rentAmount, waterIncluded, waterCost, electricityIncluded, electricityCost];
+    const result = await pool.query(query, values);
+    return result.rows[0];
+}

@@ -1,5 +1,5 @@
+import { getAllListings, getListingById } from '../models/listings.model.js';
 
-import { getAllListings,getListingById} from '../models/listings.model.js';
 
 export async function getListings(req, res) {
     try {
@@ -15,18 +15,17 @@ export async function getListings(req, res) {
             filters.maxRent = maxRent;
         }
 
-        
-        if (req.query.type_id !== undefined) {
-            const typeId = Number(req.query.type_id);
 
-            if (!Number.isInteger(typeId) || typeId < 1) {
-                return res.status(400).json({ error: 'type_id must be a positive whole number' });
+        
+        if (req.query.min_rent !== undefined) {
+            const minRent = Number(req.query.min_rent);
+
+            if (req.query.min_rent === '' || Number.isNaN(minRent) || minRent < 0) {
+                return res.status(400).json({ error: 'max_rent must be a number of 0 or more' });
             }
 
-            filters.typeId = typeId;
+            filters.minRent = minRent;
         }
-        
-
 
 
         const listings = await getAllListings(filters);
@@ -36,8 +35,6 @@ export async function getListings(req, res) {
         res.status(500).json({ error: 'Could not fetch listings' });
     }
 }
-
-
 
 
 
