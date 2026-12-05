@@ -1,13 +1,25 @@
-import { getAllListingTypes } from '../models/lookups.model.js';
+import { getAllListingTypes, getAllAmenities, getAllReferencePoints } from '../models/lookups.model.js';
+import { FREE_SLOT_LIMIT, countFreeRegistrations } from '../models/registrations.model.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
 
-export async function getListingTypes(req, res) {
-    try {
-        const listingTypes = await getAllListingTypes();
-        res.json(listingTypes);
-    } catch (error) {
-        console.log('Error fetching listing types:', error.message);
-        res.status(500).json({ error: 'Could not fetch listing types' });
-    }
-}
+export const getListingTypes = asyncHandler(async (req, res) => {
+    res.json(await getAllListingTypes());
+});
 
+export const getAmenities = asyncHandler(async (req, res) => {
+    res.json(await getAllAmenities());
+});
 
+export const getReferencePoints = asyncHandler(async (req, res) => {
+    res.json(await getAllReferencePoints());
+});
+
+export const getFreeSlots = asyncHandler(async (req, res) => {
+    const used = await countFreeRegistrations();
+
+    res.json({
+        limit: FREE_SLOT_LIMIT,
+        used,
+        remaining: Math.max(0, FREE_SLOT_LIMIT - used)
+    });
+});

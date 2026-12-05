@@ -10,3 +10,36 @@ export async function getAllListingTypes() {
     const result = await pool.query(query);
     return result.rows;
 }
+
+export async function getAllAmenities() {
+    const query = `
+        SELECT id, name
+        FROM amenities
+        ORDER BY name
+    `;
+
+    const result = await pool.query(query);
+    return result.rows;
+}
+
+export async function getAllReferencePoints() {
+    const query = `
+        SELECT id, name, latitude::float AS latitude, longitude::float AS longitude
+        FROM reference_points
+        ORDER BY id
+    `;
+
+    const result = await pool.query(query);
+    return result.rows;
+}
+
+export async function getReferencePointById(id) {
+    const query = `
+        SELECT id, name, latitude::float AS latitude, longitude::float AS longitude
+        FROM reference_points
+        WHERE id = $1
+    `;
+
+    const result = await pool.query(query, [id]);
+    return result.rows[0];
+}

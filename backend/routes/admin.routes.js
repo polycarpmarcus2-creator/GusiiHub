@@ -1,0 +1,31 @@
+import { Router } from 'express';
+import {
+    listPendingProperties, recordVisit, decideVerification,
+    listReports, resolveReport, listUsers, changeUserRole,
+    recordRegistrationPayment
+} from '../controllers/admin.controllers.js';
+import { createAd, editAd, removeAd } from '../controllers/ads.controllers.js';
+import { authenticate } from '../middleware/authenticate.js';
+import { requireRole } from '../middleware/requireRole.js';
+
+const router = Router();
+
+router.use(authenticate, requireRole('admin'));
+
+router.get('/properties/pending', listPendingProperties);
+router.post('/properties/:id/visits', recordVisit);
+router.patch('/properties/:id/verify', decideVerification);
+
+router.get('/reports', listReports);
+router.patch('/reports/:id', resolveReport);
+
+router.get('/users', listUsers);
+router.patch('/users/:id/role', changeUserRole);
+
+router.post('/registration-payments', recordRegistrationPayment);
+
+router.post('/ads', createAd);
+router.patch('/ads/:id', editAd);
+router.delete('/ads/:id', removeAd);
+
+export default router;
