@@ -14,7 +14,21 @@ export async function getSavedListings(userId, limit, offset) {
             (
                 SELECT image_url FROM photos
                 WHERE photos.listing_id = listings.id
-                ORDER BY photos.id LIMIT 1
+                   OR (
+                        photos.property_id = listings.property_id
+                        AND (
+                            photos.listing_type_id = listings.listing_type_id
+                            OR (photos.listing_type_id IS NULL AND photos.photo_type = 'exterior')
+                        )
+                   )
+                ORDER BY
+                    CASE
+                        WHEN photos.listing_id = listings.id THEN 2
+                        WHEN photos.listing_type_id = listings.listing_type_id THEN 1
+                        ELSE 0
+                    END,
+                    photos.id
+                LIMIT 1
             ) AS cover_photo,
             COUNT(*) OVER()::int AS total_count
         FROM saved_listings

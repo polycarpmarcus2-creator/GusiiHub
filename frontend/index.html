@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GusiiHub | Find a home in Kisii</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+
+    <main class="page">
+        <section class="hero">
+            <h1 class="hero-title">Find your next home in Kisii</h1>
+            <p class="hero-text">Verified rooms, apartments and shops near the university and the town.</p>
+            <p><a class="button button-secondary" href="mission.html">Explore the Mission of GusiiHub</a></p>
+        </section>
+
+        <form id="filter-form" class="filter-bar">
+            <div class="field">
+                <label for="filter-area">Area</label>
+                <input id="filter-area" type="text" placeholder="e.g. Nyanchwa">
+            </div>
+
+            <div class="field">
+                <label for="filter-type">House type</label>
+                <select id="filter-type">
+                    <option value="">All types</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="filter-min-rent">Min rent (KSh)</label>
+                <input id="filter-min-rent" type="number" min="0" placeholder="0">
+            </div>
+
+            <div class="field">
+                <label for="filter-max-rent">Max rent (KSh)</label>
+                <input id="filter-max-rent" type="number" min="0" placeholder="10000">
+            </div>
+
+            <div class="field">
+                <label for="filter-sort">Sort by</label>
+                <select id="filter-sort">
+                    <option value="newest">Newest</option>
+                    <option value="rent_asc">Rent: low to high</option>
+                    <option value="rent_desc">Rent: high to low</option>
+                </select>
+            </div>
+
+            <div class="field field-checkbox">
+                <input id="filter-vacant" type="checkbox">
+                <label for="filter-vacant">Vacant only</label>
+            </div>
+
+            <div class="filter-actions">
+                <button class="button" type="submit">Search</button>
+                <button id="filter-reset" class="button button-secondary" type="button">Clear</button>
+            </div>
+        </form>
+
+        <p id="results-summary" class="results-summary"></p>
+
+        <div id="listing-grid" class="listing-grid"></div>
+
+        <div id="pagination" class="pagination"></div>
+    </main>
+
+    <footer class="site-footer">
+        <p>GusiiHub. Payments are always made in person, never through this site.</p>
+    </footer>
+
+    <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>

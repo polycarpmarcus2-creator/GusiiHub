@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a property | GusiiHub</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+
+    <main class="page">
+        <form class="form-card">
+            <h1 class="auth-title">Add a property</h1>
+            <p class="muted">A property is the whole building or plot. You add the rooms, shops or apartments inside it afterwards.</p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="property-name">Property name</label>
+                    <input id="property-name" type="text" required placeholder="e.g. Mwalimu Plaza">
+                </div>
+
+                <div class="field">
+                    <label for="property-area">Area</label>
+                    <input id="property-area" type="text" required placeholder="e.g. Nyanchwa">
+                </div>
+
+                <div class="field field-wide">
+                    <label for="property-description">Description (optional)</label>
+                    <textarea id="property-description" rows="3"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="property-latitude">Latitude</label>
+                    <input id="property-latitude" type="number" step="any" required placeholder="-0.6817">
+                </div>
+
+                <div class="field">
+                    <label for="property-longitude">Longitude</label>
+                    <input id="property-longitude" type="number" step="any" required placeholder="34.7667">
+                </div>
+
+                <div class="field field-wide">
+                    <button class="button button-secondary location-button" type="button">Use my current location</button>
+                    <p class="muted">Tap this while standing at the property. The admin checks this pin on the visit.</p>
+                </div>
+
+                <div class="field">
+                    <label for="caretaker-name">Caretaker name (optional)</label>
+                    <input id="caretaker-name" type="text">
+                </div>
+
+                <div class="field">
+                    <label for="caretaker-phone">Caretaker phone (optional)</label>
+                    <input id="caretaker-phone" type="tel">
+                </div>
+            </div>
+
+            <p class="form-error" hidden></p>
+
+            <button class="button submit-button" type="submit">Save property</button>
+        </form>
+    </main>
+
+    <script type="module" src="js/pages/add-property.js"></script>
+</body>
+</html>

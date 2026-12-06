@@ -1,4 +1,7 @@
 import jwt from 'jsonwebtoken';
+import { fetch, Agent } from 'undici';
+
+const slowNetworkAgent = new Agent({ connect: { timeout: 30000 } });
 
 const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -42,8 +45,30 @@ export function buildGoogleLoginUrl(state) {
     return `${AUTH_URL}?${params.toString()}`;
 }
 
+
+
+
+
+async function fetchWithRetry(url, options, attempts = 3) {
+    let lastError;
+
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+        try {
+            return await fetch(url, options);
+        } catch (error) {
+            lastError = error;
+            console.log(`Google request failed (attempt ${attempt} of ${attempts}):`, error.cause?.code || error.message);
+        }
+    }
+
+    throw lastError;
+}
+
+
+
+
 export async function getGoogleProfile(code) {
-    const tokenResponse = await fetch(TOKEN_URL, {
+    const tokenResponse = await fetchWithRetry(TOKEN_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({

@@ -104,7 +104,21 @@ export async function getAllListings(filters = {}) {
             (
                 SELECT image_url FROM photos
                 WHERE photos.listing_id = listings.id
-                ORDER BY photos.id LIMIT 1
+                   OR (
+                        photos.property_id = listings.property_id
+                        AND (
+                            photos.listing_type_id = listings.listing_type_id
+                            OR (photos.listing_type_id IS NULL AND photos.photo_type = 'exterior')
+                        )
+                   )
+                ORDER BY
+                    CASE
+                        WHEN photos.listing_id = listings.id THEN 2
+                        WHEN photos.listing_type_id = listings.listing_type_id THEN 1
+                        ELSE 0
+                    END,
+                    photos.id
+                LIMIT 1
             ) AS cover_photo,
             (
                 SELECT ROUND(AVG(reviews.rating), 1)::float FROM reviews
@@ -173,11 +187,26 @@ export async function getListingsByPropertyId(propertyId) {
             listings.title,
             listings.rent_amount::float AS rent_amount,
             listings.status,
+            listings.listing_type_id,
             listing_types.name AS house_type,
             (
                 SELECT image_url FROM photos
                 WHERE photos.listing_id = listings.id
-                ORDER BY photos.id LIMIT 1
+                   OR (
+                        photos.property_id = listings.property_id
+                        AND (
+                            photos.listing_type_id = listings.listing_type_id
+                            OR (photos.listing_type_id IS NULL AND photos.photo_type = 'exterior')
+                        )
+                   )
+                ORDER BY
+                    CASE
+                        WHEN photos.listing_id = listings.id THEN 2
+                        WHEN photos.listing_type_id = listings.listing_type_id THEN 1
+                        ELSE 0
+                    END,
+                    photos.id
+                LIMIT 1
             ) AS cover_photo
         FROM listings
         JOIN listing_types ON listing_types.id = listings.listing_type_id

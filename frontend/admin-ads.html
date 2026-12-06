@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ads | GusiiHub</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+
+    <main class="page">
+        <div class="admin-tabs">
+    <a class="tab tab-active" href="admin-dashboard.html">Overview</a>
+    <a class="tab" href="admin-pending.html">Pending properties</a>
+    <a class="tab" href="admin-reports.html">Reports</a>
+    <a class="tab" href="admin-users.html">Users</a>
+    <a class="tab" href="admin-ads.html">Ads</a>
+    <a class="tab" href="admin-registrations.html">Registrations</a>
+    <a class="tab" href="admin-mission.html">Mission of GusiiHub</a>
+</div>
+        <h1 class="page-title">Ads</h1>
+
+        <form class="form-card">
+            <h2 class="section-title">New ad</h2>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="ad-name">Business name</label>
+                    <input id="ad-name" type="text" required>
+                </div>
+
+                <div class="field">
+                    <label for="ad-placement">Placement</label>
+                    <input id="ad-placement" type="text" placeholder="home">
+                </div>
+
+                <div class="field field-wide">
+                    <label for="ad-image">Image address (a full https link)</label>
+                    <input id="ad-image" type="url" required>
+                </div>
+
+                <div class="field field-wide">
+                    <label for="ad-link">Link when tapped (optional)</label>
+                    <input id="ad-link" type="url">
+                </div>
+
+                <div class="field">
+                    <label for="ad-start">Start date (optional)</label>
+                    <input id="ad-start" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="ad-end">End date (optional)</label>
+                    <input id="ad-end" type="date">
+                </div>
+            </div>
+
+            <p class="form-error" hidden></p>
+
+            <button class="button submit-button" type="submit">Create ad</button>
+        </form>
+
+        <h2 class="section-title">All ads</h2>
+        <div id="ad-list"></div>
+    </main>
+
+    <script type="module" src="js/pages/admin-ads.js"></script>
+</body>
+</html>

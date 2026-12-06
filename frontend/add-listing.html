@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a listing | GusiiHub</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+
+    <main class="page">
+        <form class="form-card">
+            <h1 class="auth-title">Add a listing</h1>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="listing-type">House type</label>
+                    <select id="listing-type" required>
+                        <option value="">Choose a type</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="listing-rent">Monthly rent (KSh)</label>
+                    <input id="listing-rent" type="number" min="0" required>
+                </div>
+
+                <div class="field field-wide">
+                    <label for="listing-title">Title</label>
+                    <input id="listing-title" type="text" required placeholder="e.g. Bedsitter near the gate">
+                </div>
+
+                <div class="field field-wide">
+                    <label for="listing-description">Description (optional)</label>
+                    <textarea id="listing-description" rows="3"></textarea>
+                </div>
+
+                <div class="field">
+                    <div class="field-checkbox">
+                        <input id="water-included" type="checkbox">
+                        <label for="water-included">Water is included in the rent</label>
+                    </div>
+                    <label for="water-cost">Water cost if not included (optional)</label>
+                    <input id="water-cost" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <div class="field-checkbox">
+                        <input id="electricity-included" type="checkbox">
+                        <label for="electricity-included">Electricity is included in the rent</label>
+                    </div>
+                    <label for="electricity-cost">Electricity cost if not included (optional)</label>
+                    <input id="electricity-cost" type="number" min="0">
+                </div>
+
+                <div class="field field-wide">
+                    <label>Amenities</label>
+                    <div class="checkbox-group"></div>
+                </div>
+            </div>
+
+            <p class="form-error" hidden></p>
+
+            <button class="button submit-button" type="submit">Save listing</button>
+        </form>
+    </main>
+
+    <script type="module" src="js/pages/add-listing.js"></script>
+</body>
+</html>

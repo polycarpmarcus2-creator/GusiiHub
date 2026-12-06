@@ -176,7 +176,7 @@ export async function googleCallback(req, res) {
 
         res.json({ user, token });
     } catch (error) {
-        console.log('Error with Google login:', error.message);
+console.log('Error with Google login:', error.message, error.cause);
         res.status(500).json({ error: 'Could not sign in with Google' });
     }
 }

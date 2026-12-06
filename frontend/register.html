@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | GusiiHub</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+
+    <main class="page page-narrow">
+        <form id="register-form" class="auth-card">
+            <h1 class="auth-title">Create your account</h1>
+
+            <div class="field">
+                <label for="register-name">Full name</label>
+                <input id="register-name" type="text" required autocomplete="name">
+            </div>
+
+            <div class="field">
+                <label for="register-email">Email</label>
+                <input id="register-email" type="email" required autocomplete="email">
+            </div>
+
+            <div class="field">
+                <label for="register-phone">Phone (optional)</label>
+                <input id="register-phone" type="tel" autocomplete="tel">
+            </div>
+
+            <div class="field">
+                <label for="register-password">Password (at least 8 characters)</label>
+                <input id="register-password" type="password" required minlength="8" autocomplete="new-password">
+            </div>
+
+            <div class="field">
+                <label for="register-role">I am a</label>
+                <select id="register-role">
+                    <option value="tenant">Tenant, looking for a place</option>
+                    <option value="landlord">Landlord or caretaker</option>
+                </select>
+            </div>
+
+            <p class="form-error" hidden></p>
+
+            <button class="button submit-button" type="submit">Create account</button>
+
+            <p class="auth-divider">or</p>
+
+            <a id="google-link" href="#">Continue with Google</a>
+
+            <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
+    </main>
+
+    <script type="module" src="js/pages/register.js"></script>
+</body>
+</html>

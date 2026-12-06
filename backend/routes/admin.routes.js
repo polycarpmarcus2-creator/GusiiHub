@@ -4,7 +4,7 @@ import {
     listReports, resolveReport, listUsers, changeUserRole,
     recordRegistrationPayment
 } from '../controllers/admin.controllers.js';
-import { createAd, editAd, removeAd } from '../controllers/ads.controllers.js';
+import { createAd, editAd, removeAd ,listAllAds} from '../controllers/ads.controllers.js';
 import { authenticate } from '../middleware/authenticate.js';
 import { requireRole } from '../middleware/requireRole.js';
 
@@ -15,7 +15,7 @@ router.use(authenticate, requireRole('admin'));
 router.get('/properties/pending', listPendingProperties);
 router.post('/properties/:id/visits', recordVisit);
 router.patch('/properties/:id/verify', decideVerification);
-
+router.get('/ads', listAllAds);
 router.get('/reports', listReports);
 router.patch('/reports/:id', resolveReport);
 

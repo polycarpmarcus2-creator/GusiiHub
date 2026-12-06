@@ -13,6 +13,7 @@ import adRoutes from './ads.routes.js';
 import adminRoutes from './admin.routes.js';
 import lookupRoutes from './lookups.routes.js';
 import dashboardRoutes from './dashboards.routes.js';
+import missionRoutes from './mission.routes.js';
 
 const router = Router();
 
@@ -27,6 +28,8 @@ router.use('/reports', reportRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/analytics', analyticsRoutes);
 router.use('/ads', adRoutes);
+router.use('/admin', adminRoutes);
+router.use('/mission', missionRoutes);
 
 router.use('/', lookupRoutes);
 router.use('/', dashboardRoutes);

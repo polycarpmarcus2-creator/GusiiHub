@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrations | GusiiHub</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+
+    <main class="page">
+        <div class="admin-tabs">
+    <a class="tab tab-active" href="admin-dashboard.html">Overview</a>
+    <a class="tab" href="admin-pending.html">Pending properties</a>
+    <a class="tab" href="admin-reports.html">Reports</a>
+    <a class="tab" href="admin-users.html">Users</a>
+    <a class="tab" href="admin-ads.html">Ads</a>
+    <a class="tab" href="admin-registrations.html">Registrations</a>
+    <a class="tab" href="admin-mission.html">Mission of GusiiHub</a>
+</div>
+        <h1 class="page-title">Registrations</h1>
+        <p id="slot-text" class="muted">Loading...</p>
+
+        <form class="form-card">
+            <h2 class="section-title">Register a property</h2>
+            <p class="muted">The first 50 registrations are free. Amount and method are only needed after that.</p>
+
+            <div class="form-grid">
+                <div class="field field-wide">
+                    <label for="reg-property">Property id</label>
+                    <input id="reg-property" type="number" min="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="reg-amount">Amount paid (KSh)</label>
+                    <input id="reg-amount" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="reg-method">Paid by</label>
+                    <select id="reg-method">
+                        <option value="">Not needed (free slot)</option>
+                        <option value="cash">Cash</option>
+                        <option value="mpesa">M-Pesa</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="form-error" hidden></p>
+
+            <button class="button submit-button" type="submit">Record registration</button>
+        </form>
+    </main>
+
+    <script type="module" src="js/pages/admin-registrations.js"></script>
+</body>
+</html>

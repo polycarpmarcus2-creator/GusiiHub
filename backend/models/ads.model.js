@@ -72,3 +72,19 @@ export async function deleteAd(id) {
     const result = await pool.query(query, [id]);
     return result.rows[0];
 }
+
+
+export async function getAllAds() {
+    const query = `
+        SELECT
+            id, business_name, image_url, link_url, placement,
+            to_char(start_date, 'YYYY-MM-DD') AS start_date,
+            to_char(end_date, 'YYYY-MM-DD') AS end_date,
+            is_active
+        FROM ads
+        ORDER BY created_at DESC
+    `;
+
+    const result = await pool.query(query);
+    return result.rows;
+}

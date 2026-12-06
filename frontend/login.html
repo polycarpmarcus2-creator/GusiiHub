@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GusiiHub</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+gusii hub
+    <main class="page page-narrow">
+        <form id="login-form" class="auth-card">
+            <h1 class="auth-title">Welcome back</h1>
+
+            <div class="field">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" required autocomplete="email">
+            </div>
+
+            <div class="field">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" required autocomplete="current-password">
+            </div>
+
+            <p class="form-error" hidden></p>
+
+            <button class="button submit-button" type="submit">Log in</button>
+
+            <p class="auth-divider">or</p>
+
+            <a id="google-link" href="#">Continue with Google</a>
+
+            <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+        </form>
+    </main>
+
+    <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import {
-    getActiveAds, createAd as insertAd, updateAd, deleteAd
+    getActiveAds, getAllAds, createAd as insertAd, updateAd, deleteAd
 } from '../models/ads.model.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { toPositiveInteger, cleanText, isTextOrNull, isValidDate } from '../utils/parse.js';
@@ -121,4 +121,9 @@ export const removeAd = asyncHandler(async (req, res) => {
     }
 
     res.status(204).send();
+});
+
+
+export const listAllAds = asyncHandler(async (req, res) => {
+    res.json(await getAllAds());
 });

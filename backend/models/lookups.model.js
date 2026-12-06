@@ -1,5 +1,13 @@
 import pool from '../config/db.js';
 
+export async function getListingTypeById(id) {
+    const result = await pool.query(
+        'SELECT id, name, category FROM listing_types WHERE id = $1',
+        [id]
+    );
+    return result.rows[0];
+}
+
 export async function getAllListingTypes() {
     const query = `
         SELECT id, name, category

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission of GusiiHub | Admin</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+    <main class="page">
+        <div class="admin-tabs">
+            <a class="tab" href="admin-dashboard.html">Overview</a>
+            <a class="tab" href="admin-pending.html">Pending properties</a>
+            <a class="tab" href="admin-reports.html">Reports</a>
+            <a class="tab" href="admin-users.html">Users</a>
+            <a class="tab" href="admin-ads.html">Ads</a>
+            <a class="tab" href="admin-registrations.html">Registrations</a>
+            <a class="tab tab-active" href="admin-mission.html">Mission of GusiiHub</a>
+        </div>
+        <h1 class="page-title">Mission of GusiiHub</h1>
+        <p class="muted">Collect housing leads, confirm they are real and vacant, then connect students through GusiiHub. Poster contacts stay visible to admins only.</p>
+
+        <form id="mission-lead-form" class="form-card mission-form">
+            <h2 class="section-title">Add an unverified lead</h2>
+            <div class="form-grid">
+                <div class="field"><label for="mission-title">Card title</label><input id="mission-title" required maxlength="140" placeholder="Bedsitter near Kisii University"></div>
+                <div class="field"><label for="mission-type">House type</label><input id="mission-type" required maxlength="80" placeholder="Bedsitter"></div>
+                <div class="field"><label for="mission-area">Area around Kisii</label><input id="mission-area" required placeholder="Nyanchwa, Kisii Town"></div>
+                <div class="field"><label for="mission-rent">Monthly rent (KSh)</label><input id="mission-rent" required type="number" min="0" step="1"></div>
+                <div class="field"><label for="mission-platform">Found on</label><select id="mission-platform"><option value="manual">Manual entry</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="whatsapp">WhatsApp</option><option value="other">Other channel</option></select></div>
+                <div class="field"><label for="mission-source">Original post link</label><input id="mission-source" type="url" placeholder="https://..."></div>
+                <div class="field"><label for="mission-poster">Poster or agent name</label><input id="mission-poster" maxlength="120"></div>
+                <div class="field"><label for="mission-contact">Private poster phone/contact</label><input id="mission-contact" required maxlength="160"></div>
+                <div class="field field-wide"><label for="mission-description">Description</label><textarea id="mission-description" rows="3" maxlength="1500"></textarea></div>
+                <div class="field field-wide"><label for="mission-images">Photo links (one https link per line; up to 8)</label><textarea id="mission-images" rows="3" placeholder="https://..."></textarea></div>
+                <div class="field field-wide"><label for="mission-notes">Admin notes</label><textarea id="mission-notes" rows="2" maxlength="1500"></textarea></div>
+            </div>
+            <p id="mission-form-error" class="form-error" hidden></p>
+            <button class="button" type="submit">Save as unverified lead</button>
+        </form>
+
+        <h2 class="section-title">Lead review</h2>
+        <div id="mission-lead-list" class="property-grid"></div>
+        <h2 class="section-title">Student inquiries</h2>
+        <div id="mission-inquiry-list"></div>
+    </main>
+    <script type="module" src="js/pages/admin-mission.js"></script>
+</body>
+</html>

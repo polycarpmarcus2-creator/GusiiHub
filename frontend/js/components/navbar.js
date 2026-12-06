@@ -1,0 +1,209 @@
+import { el, clear } from '../utils/dom.js';
+import { getToken, getUser, setUser, clearSession } from '../utils/storage.js';
+import { fetchMe } from '../api/auth.api.js';
+
+let menuButton = null;
+let menuPanel = null;
+let listenersReady = false;
+let menuCloseTimer = null;
+
+function setMenuOpen(open) {
+    if (!menuPanel || !menuButton) return;
+
+    window.clearTimeout(menuCloseTimer);
+    menuPanel.classList.toggle('menu-panel-open', open);
+    menuPanel.inert = !open;
+    menuPanel.setAttribute('aria-hidden', String(!open));
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+}
+
+function logout() {
+    try {
+        clearSession();
+    } catch (error) {
+        console.warn('Could not clear the saved session:', error);
+    }
+    window.location.assign('index.html');
+}
+
+function closeMenu() {
+    setMenuOpen(false);
+}
+
+function setupGlobalListeners() {
+    if (listenersReady) {
+        return;
+    }
+
+    listenersReady = true;
+
+    document.addEventListener('click', (event) => {
+        const clickedInside = menuPanel && menuButton
+            && (menuPanel.contains(event.target) || menuButton.contains(event.target));
+
+        if (!clickedInside) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            menuButton?.focus();
+            closeMenu();
+        }
+    });
+}
+
+function getMenuGroups(user) {
+    if (!user) {
+        return [{
+            title: null,
+            links: [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['login.html', 'Log in', 'fa-right-to-bracket'], ['register.html', 'Create an account', 'fa-user-plus']]
+        }];
+    }
+
+    const groups = [{ title: null, links: [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']] }];
+
+    if (user.role === 'landlord') {
+        groups.push({
+            title: 'Landlord',
+            links: [['landlord-dashboard.html', 'My dashboard', 'fa-gauge-high'], ['add-property.html', 'Add a property', 'fa-building']]
+        });
+    }
+
+    if (user.role === 'admin') {
+        groups.push({
+            title: 'Admin',
+            links: [
+                ['admin-dashboard.html', 'Overview', 'fa-chart-pie'],
+                ['admin-pending.html', 'Pending properties', 'fa-location-dot'],
+                ['admin-reports.html', 'Reports', 'fa-flag'],
+                ['admin-users.html', 'Users', 'fa-users'],
+                ['admin-ads.html', 'Ads', 'fa-bullhorn'],
+                ['admin-registrations.html', 'Registrations', 'fa-clipboard-check'],
+                ['admin-mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']
+            ]
+        });
+    }
+
+    return groups;
+}
+
+function buildMenuPanel(user) {
+    const panel = el('div', { className: 'menu-panel' });
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+    panel.id = 'site-menu-panel';
+    panel.setAttribute('aria-hidden', 'true');
+    panel.inert = true;
+
+    for (const group of getMenuGroups(user)) {
+        if (group.title) {
+            panel.append(el('p', { className: 'menu-title', text: group.title }));
+        }
+
+        for (const [href, label, iconName] of group.links) {
+            panel.append(el('a', {
+                className: href === currentPage ? 'menu-link menu-link-active' : 'menu-link',
+                attrs: { href }
+            }, [
+                el('i', { className: 'fa-solid ' + iconName + ' menu-icon', attrs: { 'aria-hidden': 'true' } }),
+                label
+            ]));
+        }
+    }
+
+    if (user) {
+        panel.append(el('div', { className: 'menu-footer' }, [
+            el('p', { className: 'menu-user', text: `${user.full_name} (${user.role})` }),
+            el('button', {
+                className: 'button button-secondary menu-logout',
+                attrs: { type: 'button' },
+                on: { click: logout }
+            }, [el('i', { className: 'fa-solid fa-arrow-right-from-bracket', attrs: { 'aria-hidden': 'true' } }), 'Log out'])
+        ]));
+    }
+
+    return panel;
+}
+
+function drawNavbar(root, user) {
+    clear(root);
+
+    menuPanel = buildMenuPanel(user);
+
+    menuButton = el('button', {
+        className: 'menu-button',
+        attrs: { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'site-menu-panel', 'aria-label': 'Open the menu' }
+    }, [
+        el('i', { className: 'fa-solid fa-bars', attrs: { 'aria-hidden': 'true' } }),
+        'Menu'
+    ]);
+
+    menuButton.addEventListener('click', () => {
+        setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    const menuWrapper = el('div', { className: 'menu-wrapper' }, [menuButton, menuPanel]);
+    menuWrapper.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            setMenuOpen(true);
+        }
+    });
+    menuWrapper.addEventListener('pointerleave', () => {
+        if (!menuWrapper.contains(document.activeElement)) {
+            menuCloseTimer = window.setTimeout(closeMenu, 140);
+        }
+    });
+    menuWrapper.addEventListener('focusin', () => setMenuOpen(true));
+    menuWrapper.addEventListener('focusout', (event) => {
+        if (!menuWrapper.contains(event.relatedTarget)) {
+            menuCloseTimer = window.setTimeout(closeMenu, 120);
+        }
+    });
+
+    const nav = el('nav', { className: 'navbar' }, [
+        el('a', {
+            className: 'nav-brand',
+            attrs: { href: 'index.html', 'aria-label': 'GusiiHub home' }
+        }, [
+            el('span', { className: 'brand-mark' }, [
+                el('i', { className: 'fa-solid fa-house brand-mark-house', attrs: { 'aria-hidden': 'true' } }),
+                el('span', { className: 'brand-mark-label', text: 'Gusii' })
+            ]),
+            el('span', { className: 'brand-hub', text: 'Hub' })
+        ]),
+        menuWrapper
+    ]);
+
+    root.append(nav);
+    setupGlobalListeners();
+}
+
+export async function renderNavbar() {
+    const root = document.getElementById('navbar-root');
+
+    if (!root) {
+        return;
+    }
+
+    let user = getToken() ? getUser() : null;
+    drawNavbar(root, user);
+
+    if (!getToken()) {
+        return;
+    }
+
+    try {
+        const data = await fetchMe();
+        user = data.user;
+        setUser(user);
+    } catch (error) {
+        if (error.status === 401) {
+            user = null;
+        }
+    }
+
+    drawNavbar(root, user);
+}
