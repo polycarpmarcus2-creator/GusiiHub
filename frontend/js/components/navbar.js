@@ -63,7 +63,7 @@ function getMenuGroups(user) {
         }];
     }
 
-    const groups = [{ title: null, links: [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']] }];
+    const groups = [{ title: null, links: [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']] }];
 
     if (user.role === 'landlord') {
         groups.push({

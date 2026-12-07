@@ -48,12 +48,60 @@ function renderPhotos(photos) {
         return el('div', { className: 'detail-photo detail-photo-empty', text: 'No photos yet' });
     }
 
-    return el('div', { className: 'photo-strip' }, photos.map((photo) => (
-        el('img', {
-            className: 'detail-photo',
-            attrs: { src: photo.image_url, alt: `${photo.photo_type} photo`, loading: 'lazy' }
-        })
-    )));
+    let activeIndex = 0;
+    const gallery = el('section', { className: 'listing-gallery', attrs: { 'aria-label': 'Listing photos' } });
+    const mainImage = el('img', {
+        className: 'gallery-main-image',
+        attrs: { src: photos[0].image_url, alt: `${photos[0].photo_type || 'Listing'} photo 1 of ${photos.length}` }
+    });
+    const counter = el('span', { className: 'gallery-counter', text: `1 / ${photos.length}` });
+    const previous = el('button', {
+        className: 'gallery-arrow gallery-previous',
+        text: '‹',
+        attrs: { type: 'button', 'aria-label': 'Previous photo' }
+    });
+    const next = el('button', {
+        className: 'gallery-arrow gallery-next',
+        text: '›',
+        attrs: { type: 'button', 'aria-label': 'Next photo' }
+    });
+    const thumbnails = el('div', { className: 'gallery-thumbnails', attrs: { role: 'list', 'aria-label': 'Choose a photo' } });
+    previous.disabled = photos.length < 2;
+    next.disabled = photos.length < 2;
+    const thumbnailButtons = photos.map((photo, index) => {
+        const button = el('button', {
+            className: `gallery-thumbnail${index === 0 ? ' is-active' : ''}`,
+            attrs: { type: 'button', 'aria-label': `Show photo ${index + 1}`, 'aria-pressed': String(index === 0) }
+        }, [el('img', { attrs: { src: photo.image_url, alt: '', loading: 'lazy' } })]);
+        button.addEventListener('click', () => showPhoto(index));
+        thumbnails.append(button);
+        return button;
+    });
+
+    function showPhoto(index) {
+        activeIndex = (index + photos.length) % photos.length;
+        const photo = photos[activeIndex];
+        mainImage.classList.add('is-changing');
+        window.setTimeout(() => {
+            mainImage.src = photo.image_url;
+            mainImage.alt = `${photo.photo_type || 'Listing'} photo ${activeIndex + 1} of ${photos.length}`;
+            mainImage.classList.remove('is-changing');
+        }, 120);
+        counter.textContent = `${activeIndex + 1} / ${photos.length}`;
+        thumbnailButtons.forEach((button, buttonIndex) => {
+            const selected = buttonIndex === activeIndex;
+            button.classList.toggle('is-active', selected);
+            button.setAttribute('aria-pressed', String(selected));
+        });
+    }
+
+    previous.addEventListener('click', () => showPhoto(activeIndex - 1));
+    next.addEventListener('click', () => showPhoto(activeIndex + 1));
+
+    const stage = el('div', { className: 'gallery-stage' }, [mainImage, previous, next, counter]);
+    gallery.append(stage);
+    if (photos.length > 1) gallery.append(thumbnails);
+    return gallery;
 }
 
 function renderContactBox() {
@@ -104,12 +152,11 @@ function renderContactBox() {
     return box;
 }
 
-function renderSaveButton() {
+function renderFavouriteButton() {
     const button = el('button', {
         className: 'button button-secondary',
-        text: 'Save this listing',
         attrs: { type: 'button' }
-    });
+    }, [el('i', { className: 'fa-regular fa-heart', attrs: { 'aria-hidden': 'true' } }), ' Add to favourites']);
 
     button.addEventListener('click', async () => {
         if (!getToken()) {
@@ -117,16 +164,18 @@ function renderSaveButton() {
             return;
         }
 
+        button.disabled = true;
         try {
             await saveListing(listingId);
-            showToast('Saved to your list', 'success');
+            button.classList.add('is-favourite');
+            button.replaceChildren(el('i', { className: 'fa-solid fa-heart', attrs: { 'aria-hidden': 'true' } }), ' Added to favourites');
+            showToast('Added to your favourites', 'success');
         } catch (error) {
-            if (error.status === 401) {
-                goToLogin();
-                return;
-            }
-
-            showToast(error.message, error.status === 409 ? 'info' : 'error');
+            if (error.status === 401) goToLogin();
+            else if (error.status === 409) showToast('This listing is already in your favourites', 'info');
+            else showToast(error.message, 'error');
+        } finally {
+            button.disabled = false;
         }
     });
 
@@ -190,7 +239,7 @@ function renderListing(listing) {
             el('h2', { text: 'Contact' }),
             el('p', { className: 'muted', text: 'Payment is made in person, never through this site.' }),
             renderContactBox(),
-            renderSaveButton()
+            renderFavouriteButton()
         ])
     );
 }

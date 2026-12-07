@@ -20,6 +20,14 @@ export function saveListing(id) {
     return apiRequest(`/saved/${id}`, { method: 'POST' });
 }
 
+export function fetchSavedListings(query) {
+    return apiRequest('/saved', { query });
+}
+
+export function unsaveListing(id) {
+    return apiRequest(`/saved/${id}`, { method: 'DELETE' });
+}
+
 export function fetchAmenities() {
     return apiRequest('/amenities');
 }
