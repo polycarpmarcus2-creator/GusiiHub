@@ -3,6 +3,7 @@ import { registerRequest } from '../api/auth.api.js';
 import { renderNavbar } from '../components/navbar.js';
 import { setToken, setUser } from '../utils/storage.js';
 import { getSafeNext } from '../utils/redirect.js';
+import { addPasswordToggle } from '../utils/passwordToggle.js';
 
 console.log('register.js loaded');
 
@@ -14,6 +15,8 @@ const passwordInput = document.getElementById('register-password');
 const roleSelect = document.getElementById('register-role');
 const errorBox = form.querySelector('.form-error');
 const submitButton = form.querySelector('.submit-button');
+
+addPasswordToggle(passwordInput);
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault();

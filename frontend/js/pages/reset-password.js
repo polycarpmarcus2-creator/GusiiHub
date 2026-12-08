@@ -1,5 +1,6 @@
 import { resetPassword } from '../api/auth.api.js';
 import { renderNavbar } from '../components/navbar.js';
+import { addPasswordToggle } from '../utils/passwordToggle.js';
 
 const form = document.getElementById('reset-password-form');
 const passwordInput = document.getElementById('new-password');
@@ -7,6 +8,9 @@ const confirmInput = document.getElementById('confirm-password');
 const message = document.getElementById('reset-message');
 const submitButton = form.querySelector('.submit-button');
 const token = new URLSearchParams(window.location.search).get('token');
+
+addPasswordToggle(passwordInput);
+addPasswordToggle(confirmInput);
 
 if (!token) {
     message.textContent = 'This reset link is incomplete. Request a new password reset link.';
