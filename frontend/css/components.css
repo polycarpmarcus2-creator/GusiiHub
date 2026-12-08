@@ -360,6 +360,11 @@
     border-radius: 8px;
 }
 
+.auth-card .success-text {
+    color: var(--color-success);
+    background-color: #e3f4e4;
+}
+
 .toast-container {
     position: fixed;
     right: 16px;
