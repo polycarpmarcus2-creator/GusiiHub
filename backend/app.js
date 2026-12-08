@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import pool from './config/db.js';
 import routes from './routes/index.js';
+import { requireCronSecret } from './middleware/requireCronSecret.js';
 
 const app = express();
 
@@ -13,6 +14,17 @@ app.use(express.json());
 app.get('/', (req, res) => {
     res.json({ message: 'GusiiHub API is running' });
 });
+
+function sendHealthStatus(req, res) {
+    res.set('Cache-Control', 'no-store');
+    res.json({ status: 'ok', service: 'GusiiHub', timestamp: new Date().toISOString() });
+}
+
+// Public readiness probe for Render's own health-check setting.
+app.get('/api/health', sendHealthStatus);
+
+// Authenticated endpoint for an external cron/uptime service to ping.
+app.get('/api/cron/health', requireCronSecret, sendHealthStatus);
 
 app.get('/api/test-db', async (req, res) => {
     try {
