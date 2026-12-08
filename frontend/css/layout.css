@@ -1,7 +1,7 @@
 #navbar-root {
     position: relative;
     z-index: 1000;
-    background-color: var(--color-primary);
+    background-color: var(--color-navbar, var(--color-primary));
     view-transition-name: site-navigation;
 }
 
@@ -14,6 +14,12 @@
     max-width: 1100px;
     margin: 0 auto;
     padding: 12px 20px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .nav-brand {
@@ -77,6 +83,34 @@
     background-color: rgba(255, 255, 255, 0.28);
 }
 
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
 .menu-panel {
     position: absolute;
     top: 100%;
@@ -137,6 +171,15 @@
 
 .menu-link:hover {
     background-color: #eef3f8;
+}
+
+:root[data-theme='dark'] .menu-link:hover,
+:root[data-theme='dark'] .menu-link-active {
+    background-color: #2b3a4b;
+}
+
+:root[data-theme='dark'] .menu-footer {
+    border-top-color: var(--color-border);
 }
 
 .menu-link-active {

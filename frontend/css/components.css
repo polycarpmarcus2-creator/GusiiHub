@@ -170,6 +170,21 @@
 .back-link {
     display: inline-block;
     margin-bottom: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.back-link:hover,
+.auth-card .auth-switch a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+}
+
+.auth-card .auth-switch a {
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
 }
 
 .listing-gallery {
@@ -326,6 +341,7 @@
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    box-shadow: 0 12px 36px rgb(17 34 51 / 8%);
 }
 
 .auth-card .field {
@@ -413,6 +429,39 @@
 
 .auth-title {
     margin-top: 0;
+    font-size: 28px;
+    letter-spacing: -0.025em;
+}
+
+:root[data-theme='dark'] .filter-bar,
+:root[data-theme='dark'] .listing-card,
+:root[data-theme='dark'] .property-card,
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .auth-card,
+:root[data-theme='dark'] .listing-photo-manager {
+    box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+}
+
+:root[data-theme='dark'] .card-image-empty,
+:root[data-theme='dark'] .detail-photo-empty,
+:root[data-theme='dark'] .gallery-stage,
+:root[data-theme='dark'] .gallery-thumbnail {
+    background-color: #263446;
+}
+
+:root[data-theme='dark'] .button-secondary:hover,
+:root[data-theme='dark'] .password-toggle:hover {
+    background-color: #2b3a4b;
+}
+
+:root[data-theme='dark'] .form-error {
+    color: #ffb4ab;
+    background-color: #48272a;
+}
+
+:root[data-theme='dark'] .auth-card .success-text {
+    color: #9be5b4;
+    background-color: #1f3a2d;
 }
 
 .auth-divider {

@@ -1,8 +1,11 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css');
 
 :root {
+    color-scheme: light;
     --color-primary: #1f4e78;
     --color-primary-dark: #163a5a;
+    --color-navbar: #1f4e78;
+    --color-button-text: #ffffff;
     --color-success: #2e7d32;
     --color-danger: #b3261e;
     --color-text: #222222;
@@ -11,6 +14,21 @@
     --color-surface: #ffffff;
     --color-background: #f5f6f8;
     --radius: 10px;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-primary: #8ab4f8;
+    --color-primary-dark: #a6c8ff;
+    --color-navbar: #163a5a;
+    --color-button-text: #102033;
+    --color-success: #7bd69b;
+    --color-danger: #ff8a80;
+    --color-text: #e8edf4;
+    --color-muted: #aab6c5;
+    --color-border: #354355;
+    --color-surface: #1b2735;
+    --color-background: #101820;
 }
 
 * {
@@ -23,6 +41,7 @@ body {
     color: var(--color-text);
     background-color: var(--color-background);
     line-height: 1.5;
+    transition: background-color 180ms ease, color 180ms ease;
 }
 
 a {
@@ -49,6 +68,7 @@ textarea {
     border: 1px solid var(--color-border);
     border-radius: 8px;
     background-color: var(--color-surface);
+    color: var(--color-text);
 }
 
 label {
@@ -66,7 +86,7 @@ label {
     font-weight: bold;
     text-align: center;
     text-decoration: none;
-    color: #ffffff;
+    color: var(--color-button-text);
     background-color: var(--color-primary);
     border: 1px solid var(--color-primary);
     border-radius: 8px;

@@ -6,6 +6,42 @@ let menuButton = null;
 let menuPanel = null;
 let listenersReady = false;
 let menuCloseTimer = null;
+const THEME_STORAGE_KEY = 'gusiihub-theme';
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+}
+
+function getSavedTheme() {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+}
+
+function createThemeToggle() {
+    const button = el('button', {
+        className: 'theme-toggle',
+        attrs: { type: 'button' }
+    });
+
+    function render(theme) {
+        const dark = theme === 'dark';
+        button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+        button.replaceChildren(
+            el('i', { className: `fa-solid ${dark ? 'fa-sun' : 'fa-moon'}`, attrs: { 'aria-hidden': 'true' } }),
+            el('span', { text: dark ? 'Light mode' : 'Dark mode' })
+        );
+    }
+
+    render(getSavedTheme());
+    button.addEventListener('click', () => {
+        const theme = getSavedTheme() === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+        applyTheme(theme);
+        render(theme);
+    });
+
+    return button;
+}
 
 function setMenuOpen(open) {
     if (!menuPanel || !menuButton) return;
@@ -130,6 +166,7 @@ function buildMenuPanel(user) {
 
 function drawNavbar(root, user) {
     clear(root);
+    applyTheme(getSavedTheme());
 
     menuPanel = buildMenuPanel(user);
 
@@ -174,7 +211,7 @@ function drawNavbar(root, user) {
             ]),
             el('span', { className: 'brand-hub', text: 'Hub' })
         ]),
-        menuWrapper
+        el('div', { className: 'nav-actions' }, [createThemeToggle(), menuWrapper])
     ]);
 
     root.append(nav);
@@ -187,6 +224,8 @@ export async function renderNavbar() {
     if (!root) {
         return;
     }
+
+    applyTheme(getSavedTheme());
 
     let user = getToken() ? getUser() : null;
     drawNavbar(root, user);
