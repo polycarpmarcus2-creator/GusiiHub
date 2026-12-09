@@ -4,6 +4,10 @@ export function fetchListings(query) {
     return apiRequest('/listings', { query });
 }
 
+export function interpretListingSearch(prompt) {
+    return apiRequest('/listings/ai-search', { method: 'POST', body: { prompt } });
+}
+
 export function fetchListing(id) {
     return apiRequest(`/listings/${id}`);
 }

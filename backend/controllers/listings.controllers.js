@@ -4,7 +4,8 @@ import {
     getListingAmenities, setListingAmenities
 } from '../models/listings.model.js';
 import { getListingPhotos } from '../models/photos.model.js';
-import { getAllAmenities, getReferencePointById } from '../models/lookups.model.js';
+import { getAllAmenities, getAllListingTypes, getAllReferencePoints, getReferencePointById } from '../models/lookups.model.js';
+import { extractListingSearch } from '../services/listingSearchAi.services.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { toPositiveInteger, toNonNegativeNumber, getPaging, cleanText, isTextOrNull } from '../utils/parse.js';
 
@@ -108,7 +109,7 @@ function validateListingFields(body, isCreate) {
 
 export const getListings = asyncHandler(async (req, res) => {
     const filters = {};
-    const { min_rent, max_rent, type_id, status, area, amenity_ids, ref_point_id, max_distance_km, sort } = req.query;
+    const { min_rent, max_rent, type_id, status, area, amenity_ids, ref_point_id, max_distance_km, sort, water_included, electricity_included } = req.query;
 
     if (min_rent !== undefined) {
         filters.minRent = toNonNegativeNumber(min_rent);
@@ -139,6 +140,12 @@ export const getListings = asyncHandler(async (req, res) => {
             return res.status(400).json({ error: 'status must be vacant or occupied' });
         }
         filters.status = status;
+    }
+
+    for (const [key, value] of [['water_included', water_included], ['electricity_included', electricity_included]]) {
+        if (value === undefined) continue;
+        if (value !== 'true' && value !== 'false') return res.status(400).json({ error: `${key} must be true or false` });
+        filters[key === 'water_included' ? 'waterIncluded' : 'electricityIncluded'] = value === 'true';
     }
 
     if (area !== undefined) {
@@ -210,6 +217,38 @@ export const getListings = asyncHandler(async (req, res) => {
     const { data, total } = await getAllListings(filters);
 
     res.json({ data, page: paging.page, limit: paging.limit, total });
+});
+
+export const aiSearchListings = asyncHandler(async (req, res) => {
+    const prompt = cleanText(req.body?.prompt);
+    if (!prompt) return res.status(400).json({ error: 'Describe the kind of place you are looking for' });
+    if (prompt.length > 500) return res.status(400).json({ error: 'Keep your description under 500 characters' });
+
+    const [types, amenities, references] = await Promise.all([
+        getAllListingTypes(), getAllAmenities(), getAllReferencePoints()
+    ]);
+    try {
+        const filters = await extractListingSearch(prompt, { types, amenities, references });
+        const description = [];
+        if (filters.type_id) description.push(types.find(item => item.id === filters.type_id)?.name);
+        if (filters.area) description.push(filters.area);
+        if (filters.reference_point_id) {
+            const point = references.find(item => item.id === filters.reference_point_id);
+            if (point) description.push(`within ${filters.max_distance_km || 5} km of ${point.name}`);
+        }
+        if (filters.min_rent !== null && filters.max_rent !== null) description.push(`KSh ${filters.min_rent.toLocaleString()}–${filters.max_rent.toLocaleString()}`);
+        else if (filters.max_rent !== null) description.push(`up to KSh ${filters.max_rent.toLocaleString()}`);
+        else if (filters.min_rent !== null) description.push(`from KSh ${filters.min_rent.toLocaleString()}`);
+        if (filters.status) description.push(filters.status);
+        const selectedAmenities = amenities.filter(item => filters.amenity_ids.includes(item.id)).map(item => item.name);
+        description.push(...selectedAmenities);
+        if (filters.water_included !== null) description.push(filters.water_included ? 'water included' : 'water not included');
+        if (filters.electricity_included !== null) description.push(filters.electricity_included ? 'electricity included' : 'electricity not included');
+        res.json({ filters, summary: description.filter(Boolean).join(' · ') || 'all available homes' });
+    } catch (error) {
+        console.warn('[Search AI] Could not extract listing filters:', error.message);
+        res.status(503).json({ error: 'AI search is temporarily unavailable. Please use the regular filters below.' });
+    }
 });
 
 export const getListing = asyncHandler(async (req, res) => {

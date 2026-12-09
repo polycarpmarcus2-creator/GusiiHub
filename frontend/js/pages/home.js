@@ -1,4 +1,4 @@
-import { fetchListings, fetchListingTypes } from '../api/listings.api.js';
+import { fetchListings, fetchListingTypes, interpretListingSearch } from '../api/listings.api.js';
 import { renderNavbar } from '../components/navbar.js';
 import { createListingCard } from '../components/listingCard.js';
 import { el, clear } from '../utils/dom.js';
@@ -14,6 +14,10 @@ const maxRentInput = document.getElementById('filter-max-rent');
 const sortSelect = document.getElementById('filter-sort');
 const vacantCheckbox = document.getElementById('filter-vacant');
 const resetButton = document.getElementById('filter-reset');
+const aiSearchForm = document.getElementById('ai-search-form');
+const aiSearchPrompt = document.getElementById('ai-search-prompt');
+const aiSearchButton = document.getElementById('ai-search-button');
+const aiSearchStatus = document.getElementById('ai-search-status');
 const resultsSummary = document.getElementById('results-summary');
 const listingGrid = document.getElementById('listing-grid');
 const pagination = document.getElementById('pagination');
@@ -74,6 +78,9 @@ function startHeroPhotoRotation() {
 }
 
 let currentPage = 1;
+let aiExtraFilters = {};
+let aiStatusFilter = null;
+let listingTypesPromise = Promise.resolve();
 
 function readFilters() {
     return {
@@ -81,7 +88,8 @@ function readFilters() {
         type_id: typeSelect.value,
         min_rent: minRentInput.value,
         max_rent: maxRentInput.value,
-        status: vacantCheckbox.checked ? 'vacant' : '',
+        status: vacantCheckbox.checked ? 'vacant' : (aiStatusFilter === 'occupied' ? 'occupied' : ''),
+        ...aiExtraFilters,
         sort: sortSelect.value,
         page: currentPage,
         limit: PAGE_SIZE
@@ -173,19 +181,70 @@ async function loadListingTypes() {
     }
 }
 
+function applyAiFilters(filters) {
+    areaInput.value = filters.area || '';
+    typeSelect.value = filters.type_id ? String(filters.type_id) : '';
+    minRentInput.value = filters.min_rent ?? '';
+    maxRentInput.value = filters.max_rent ?? '';
+    sortSelect.value = filters.sort || 'newest';
+    aiStatusFilter = filters.status || null;
+    vacantCheckbox.checked = filters.status === 'vacant';
+
+    aiExtraFilters = {};
+    if (filters.amenity_ids?.length) aiExtraFilters.amenity_ids = filters.amenity_ids.join(',');
+    if (filters.water_included !== null) aiExtraFilters.water_included = String(filters.water_included);
+    if (filters.electricity_included !== null) aiExtraFilters.electricity_included = String(filters.electricity_included);
+    if (filters.reference_point_id) aiExtraFilters.ref_point_id = filters.reference_point_id;
+    if (filters.max_distance_km !== null && filters.reference_point_id) aiExtraFilters.max_distance_km = filters.max_distance_km;
+}
+
+async function searchWithAi(event) {
+    event.preventDefault();
+    const prompt = aiSearchPrompt.value.trim();
+    if (!prompt) return;
+
+    aiSearchButton.disabled = true;
+    aiSearchButton.setAttribute('aria-busy', 'true');
+    aiSearchStatus.dataset.state = 'loading';
+    aiSearchStatus.textContent = 'Reading your request and matching it to the available filters…';
+
+    try {
+        const result = await interpretListingSearch(prompt);
+        await listingTypesPromise;
+        applyAiFilters(result.filters);
+        aiSearchStatus.dataset.state = 'success';
+        aiSearchStatus.textContent = `I understood: ${result.summary}. You can adjust the filters below.`;
+        currentPage = 1;
+        await loadListings();
+    } catch (error) {
+        aiSearchStatus.dataset.state = 'error';
+        aiSearchStatus.textContent = error.message;
+    } finally {
+        aiSearchButton.disabled = false;
+        aiSearchButton.removeAttribute('aria-busy');
+    }
+}
+
 filterForm.addEventListener('submit', (event) => {
     event.preventDefault();
     currentPage = 1;
     loadListings();
 });
 
+aiSearchForm.addEventListener('submit', searchWithAi);
+
 resetButton.addEventListener('click', () => {
     filterForm.reset();
+    aiSearchForm.reset();
+    aiExtraFilters = {};
+    aiStatusFilter = null;
+    aiSearchStatus.textContent = '';
+    aiSearchStatus.removeAttribute('data-state');
     currentPage = 1;
     loadListings();
 });
 
 renderNavbar();
 startHeroPhotoRotation();
-loadListingTypes();
+listingTypesPromise = loadListingTypes();
 loadListings();

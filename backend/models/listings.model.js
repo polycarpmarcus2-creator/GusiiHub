@@ -34,6 +34,16 @@ export async function getAllListings(filters = {}) {
         conditions.push(`listings.status = $${values.length}`);
     }
 
+    if (filters.waterIncluded !== undefined) {
+        values.push(filters.waterIncluded);
+        conditions.push(`listings.water_included = $${values.length}`);
+    }
+
+    if (filters.electricityIncluded !== undefined) {
+        values.push(filters.electricityIncluded);
+        conditions.push(`listings.electricity_included = $${values.length}`);
+    }
+
     if (filters.area !== undefined) {
         values.push(`%${filters.area}%`);
         conditions.push(`properties.area ILIKE $${values.length}`);

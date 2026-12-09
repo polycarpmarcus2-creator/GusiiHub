@@ -25,6 +25,25 @@
             <p class="hero-text">Find verified rooms, apartments and shops around the university and Kisii town.</p>
         </section>
 
+        <section class="ai-search-panel" aria-labelledby="ai-search-title">
+            <div class="ai-search-heading">
+                <span class="ai-search-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                <div>
+                    <h2 id="ai-search-title">Describe the home you need</h2>
+                    <p>Tell us your budget, preferred area, house type or must-have features.</p>
+                </div>
+            </div>
+            <form id="ai-search-form" class="ai-search-form">
+                <label class="visually-hidden" for="ai-search-prompt">Describe your ideal home</label>
+                <textarea id="ai-search-prompt" rows="2" maxlength="500" required
+                    placeholder="e.g. Vacant bedsitter near Kisii University under KSh 6,000 with water included"></textarea>
+                <button id="ai-search-button" class="button ai-search-button" type="submit">
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Find with AI
+                </button>
+            </form>
+            <p id="ai-search-status" class="ai-search-status" role="status" aria-live="polite"></p>
+        </section>
+
         <form id="filter-form" class="filter-bar">
             <div class="field">
                 <label for="filter-area">Area</label>
