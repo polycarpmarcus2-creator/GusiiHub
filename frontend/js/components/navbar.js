@@ -91,7 +91,7 @@ function setupGlobalListeners() {
     });
 }
 
-function getMenuGroups(user) {
+function getMenuGroups(user, currentPage = '') {
     if (!user) {
         return [{
             title: null,
@@ -111,16 +111,20 @@ function getMenuGroups(user) {
     }
 
     if (user.role === 'admin') {
+        const adminLinks = [
+            ['admin-dashboard.html', 'Overview', 'fa-chart-pie'],
+            ['admin-pending.html', 'Pending properties', 'fa-location-dot'],
+            ['admin-reports.html', 'Reports', 'fa-flag'],
+            ['admin-users.html', 'Users', 'fa-users'],
+            ['admin-ads.html', 'Ads', 'fa-bullhorn'],
+            ['admin-registrations.html', 'Registrations', 'fa-clipboard-check']
+        ];
+        if (!currentPage.startsWith('admin-')) {
+            adminLinks.push(['admin-mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']);
+        }
         groups.push({
             title: 'Admin',
-            links: [
-                ['admin-dashboard.html', 'Overview', 'fa-chart-pie'],
-                ['admin-pending.html', 'Pending properties', 'fa-location-dot'],
-                ['admin-reports.html', 'Reports', 'fa-flag'],
-                ['admin-users.html', 'Users', 'fa-users'],
-                ['admin-ads.html', 'Ads', 'fa-bullhorn'],
-                ['admin-registrations.html', 'Registrations', 'fa-clipboard-check']
-            ]
+            links: adminLinks
         });
     }
 
@@ -135,7 +139,7 @@ function buildMenuPanel(user) {
     panel.setAttribute('aria-hidden', 'true');
     panel.inert = true;
 
-    for (const group of getMenuGroups(user)) {
+    for (const group of getMenuGroups(user, currentPage)) {
         if (group.title) {
             panel.append(el('p', { className: 'menu-title', text: group.title }));
         }
