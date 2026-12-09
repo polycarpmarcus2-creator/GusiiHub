@@ -1,6 +1,7 @@
 import { fetchPendingProperties, fetchReports, fetchUsers, fetchFreeSlots } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
-import { el } from '../utils/dom.js';
+import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const statRoot = document.getElementById('admin-stats');
 
@@ -18,6 +19,7 @@ async function init() {
         return;
     }
 
+    showSkeleton(statRoot, { count: 4 });
     try {
         const [pending, reports, users, slots] = await Promise.all([
             fetchPendingProperties(),
@@ -26,6 +28,7 @@ async function init() {
             fetchFreeSlots()
         ]);
 
+        clear(statRoot);
         statRoot.append(el('div', { className: 'stat-grid' }, [
             createStatLink('Properties waiting for a visit', pending.length, 'admin-pending.html'),
             createStatLink('Open reports', reports.total, 'admin-reports.html'),
@@ -33,6 +36,7 @@ async function init() {
             createStatLink('Free registrations left', slots.remaining, 'admin-registrations.html')
         ]));
     } catch (error) {
+        clear(statRoot);
         statRoot.append(el('p', { className: 'state-message', text: error.message }));
     }
 }

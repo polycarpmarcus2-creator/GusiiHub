@@ -3,6 +3,7 @@ import { startAdminPage } from '../utils/adminPage.js';
 import { renderPager } from '../components/pager.js';
 import { showToast } from '../components/toast.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const LIMIT = 10;
 
@@ -75,6 +76,7 @@ function createReportCard(report) {
 }
 
 async function loadReports() {
+    showSkeleton(listRoot, { count: 3, variant: 'row' });
     try {
         const result = await fetchReports({ status: filterSelect.value, page: currentPage, limit: LIMIT });
 

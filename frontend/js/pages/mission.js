@@ -2,6 +2,7 @@ import { renderNavbar } from '../components/navbar.js';
 import { el, clear } from '../utils/dom.js';
 import { showToast } from '../components/toast.js';
 import { fetchMissionListings, sendMissionInquiry } from '../api/mission.api.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 renderNavbar();
 const root = document.getElementById('mission-public-list');
@@ -55,6 +56,7 @@ function listingCard(listing) {
     return card;
 }
 
+showSkeleton(root, { count: 3, variant: 'listing' });
 try {
     const listings = await fetchMissionListings();
     clear(root);

@@ -2,6 +2,7 @@ import { fetchAllAds, createAd, updateAd, deleteAd } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
 import { showToast } from '../components/toast.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const form = document.querySelector('.form-card');
 const nameInput = document.getElementById('ad-name');
@@ -63,6 +64,7 @@ function createAdRow(ad) {
 }
 
 async function loadAds() {
+    showSkeleton(listRoot, { count: 3, variant: 'row' });
     try {
         const ads = await fetchAllAds();
 

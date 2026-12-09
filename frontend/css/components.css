@@ -724,3 +724,40 @@
     .rent-edit-actions { flex-direction: column-reverse; }
     .rent-edit-actions .button { width: 100%; }
 }
+
+/* Shared loading placeholders for listing cards, dashboards and admin lists. */
+.skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 18px;
+    width: 100%;
+}
+.skeleton-grid-row { grid-template-columns: 1fr; }
+.skeleton-card {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 14px;
+    background: var(--color-surface, #fff);
+}
+.skeleton-block {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--skeleton-base, #e7e9ed) 25%, var(--skeleton-highlight, #f5f6f8) 50%, var(--skeleton-base, #e7e9ed) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.45s ease-in-out infinite;
+}
+.skeleton-photo { aspect-ratio: 4 / 3; border-radius: 10px; }
+.skeleton-line { width: 78%; height: 13px; border-radius: 7px; }
+.skeleton-line-title { width: 58%; height: 19px; margin-top: 2px; }
+.skeleton-line-short { width: 42%; }
+@keyframes skeleton-shimmer { to { background-position: -200% 0; } }\n:root[data-theme='dark'] { --skeleton-base: #2a394b; --skeleton-highlight: #35475b; }
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-block { animation: none; background: var(--skeleton-base, #eceef1); }
+}
+@media (max-width: 600px) {
+    .skeleton-grid { grid-template-columns: 1fr; }
+}

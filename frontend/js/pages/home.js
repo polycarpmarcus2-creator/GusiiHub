@@ -2,6 +2,7 @@ import { fetchListings, fetchListingTypes } from '../api/listings.api.js';
 import { renderNavbar } from '../components/navbar.js';
 import { createListingCard } from '../components/listingCard.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const PAGE_SIZE = 12;
 
@@ -78,6 +79,7 @@ function renderPagination(page, total) {
 
 async function loadListings() {
     resultsSummary.textContent = 'Loading listings...';
+    showSkeleton(listingGrid, { count: 6, variant: 'listing' });
 
     try {
         const result = await fetchListings(readFilters());

@@ -1,5 +1,6 @@
 import { startAdminPage } from '../utils/adminPage.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 import { showToast } from '../components/toast.js';
 import {
     fetchMissionLeads, addMissionLead, addMissionVideoLead, analyzeMissionFrames, reviewMissionLead,
@@ -255,6 +256,9 @@ async function act(action) {
 }
 
 async function load() {
+    showSkeleton(leadRoot, { count: 3, variant: 'property' });
+    showSkeleton(inquiryRoot, { count: 3, variant: 'row' });
+    showSkeleton(sourceRoot, { count: 3, variant: 'row' });
     try {
         const [leadsResult, inquiriesResult, sourcesResult] = await Promise.allSettled([
             fetchMissionLeads(), fetchMissionInquiries(), fetchMissionSources()

@@ -4,11 +4,12 @@ import { createListingCard } from '../components/listingCard.js';
 import { getToken } from '../utils/storage.js';
 import { el, clear } from '../utils/dom.js';
 import { navigateWithTransition } from '../utils/navigation.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const root = document.getElementById('favourites-root');
 
 async function loadFavourites() {
-    clear(root);
+    showSkeleton(root, { count: 3, variant: 'listing' });
 
     if (!getToken()) {
         const next = `favourites.html${window.location.search}`;

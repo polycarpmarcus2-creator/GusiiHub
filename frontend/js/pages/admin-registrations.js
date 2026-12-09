@@ -11,10 +11,14 @@ const errorBox = form.querySelector('.form-error');
 const submitButton = form.querySelector('.submit-button');
 
 async function loadSlots() {
+    slotText.textContent = '';
+    slotText.classList.add('skeleton-block', 'skeleton-line');
     try {
         const slots = await fetchFreeSlots();
+        slotText.classList.remove('skeleton-block', 'skeleton-line');
         slotText.textContent = `${slots.used} of ${slots.limit} free registrations used. ${slots.remaining} left.`;
     } catch (error) {
+        slotText.classList.remove('skeleton-block', 'skeleton-line');
         slotText.textContent = error.message;
     }
 }

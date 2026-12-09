@@ -2,6 +2,7 @@ import { fetchPendingProperties, recordVisit, decideVerification } from '../api/
 import { startAdminPage } from '../utils/adminPage.js';
 import { showToast } from '../components/toast.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const listRoot = document.getElementById('pending-list');
 
@@ -137,6 +138,7 @@ function createPropertyCard(property) {
 }
 
 async function reload() {
+    showSkeleton(listRoot, { count: 3, variant: 'property' });
     try {
         const properties = await fetchPendingProperties();
 

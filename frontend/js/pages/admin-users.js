@@ -4,6 +4,7 @@ import { renderPager } from '../components/pager.js';
 import { showToast } from '../components/toast.js';
 import { getUser } from '../utils/storage.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const LIMIT = 15;
 const ROLES = ['tenant', 'landlord', 'caretaker', 'admin'];
@@ -52,6 +53,7 @@ function createUserRow(user, myId) {
 }
 
 async function loadUsers() {
+    showSkeleton(listRoot, { count: 4, variant: 'row' });
     try {
         const result = await fetchUsers({
             search: searchInput.value.trim(),

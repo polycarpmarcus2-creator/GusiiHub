@@ -3,6 +3,7 @@ import { renderNavbar } from '../components/navbar.js';
 import { createVerificationChip } from '../components/verificationChip.js';
 import { requireRole } from '../utils/guard.js';
 import { el, clear } from '../utils/dom.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const summaryRoot = document.getElementById('summary-root');
 const propertyRoot = document.getElementById('property-root');
@@ -69,12 +70,16 @@ async function init() {
         return;
     }
 
+    showSkeleton(summaryRoot, { count: 4 });
+    showSkeleton(propertyRoot, { count: 3, variant: 'property' });
     try {
         const data = await fetchLandlordDashboard();
 
         renderSummary(data.summary);
         renderProperties(data.properties);
     } catch (error) {
+        clear(summaryRoot);
+        clear(propertyRoot);
         propertyRoot.append(el('p', { className: 'state-message', text: error.message }));
     }
 }

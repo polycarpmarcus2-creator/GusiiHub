@@ -5,6 +5,7 @@ import { el, clear } from '../utils/dom.js';
 import { formatMoney } from '../utils/format.js';
 import { getToken } from '../utils/storage.js';
 import { navigateWithTransition } from '../utils/navigation.js';
+import { showSkeleton } from '../utils/skeleton.js';
 
 const root = document.getElementById('listing-root');
 const listingId = new URLSearchParams(window.location.search).get('id');
@@ -251,6 +252,7 @@ async function loadListing() {
         return;
     }
 
+    showSkeleton(root, { count: 2, variant: 'property' });
     try {
         const listing = await fetchListing(listingId);
         renderListing(listing);
