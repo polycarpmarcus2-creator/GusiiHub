@@ -754,7 +754,8 @@
 .skeleton-line { width: 78%; height: 13px; border-radius: 7px; }
 .skeleton-line-title { width: 58%; height: 19px; margin-top: 2px; }
 .skeleton-line-short { width: 42%; }
-@keyframes skeleton-shimmer { to { background-position: -200% 0; } }\n:root[data-theme='dark'] { --skeleton-base: #2a394b; --skeleton-highlight: #35475b; }
+@keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+:root[data-theme='dark'] { --skeleton-base: #2a394b; --skeleton-highlight: #35475b; }
 @media (prefers-reduced-motion: reduce) {
     .skeleton-block { animation: none; background: var(--skeleton-base, #eceef1); }
 }
