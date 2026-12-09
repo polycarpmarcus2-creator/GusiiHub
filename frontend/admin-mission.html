@@ -26,6 +26,18 @@
 
         <form id="mission-lead-form" class="form-card mission-form">
             <h2 class="section-title">Add an unverified lead</h2>
+            <section class="mission-video-intake" aria-labelledby="mission-video-title">
+                <h3 id="mission-video-title">AI assisted video intake</h3>
+                <p class="muted">Choose a video up to 2 minutes. Frames are extracted in your browser; the original video is not uploaded or stored. AI reads visible details in the selected frames; it does not transcribe speech.</p>
+                <div class="field"><label for="mission-video">Property video</label><input id="mission-video" type="file" accept="video/*"></div>
+                <label class="mission-consent"><input id="mission-ai-consent" type="checkbox"> I have permission to process these frames and use these property photos for this listing.</label>
+                <div class="card-actions">
+                    <button id="mission-extract-video" class="button button-secondary" type="button" disabled>Extract frames</button>
+                    <button id="mission-analyze-ai" class="button" type="button" disabled>Analyze selected frames with AI</button>
+                </div>
+                <p id="mission-video-status" class="muted" aria-live="polite"></p>
+                <div id="mission-video-frames" class="mission-frame-grid"></div>
+            </section>
             <div class="form-grid">
                 <div class="field"><label for="mission-title">Card title</label><input id="mission-title" required maxlength="140" placeholder="Bedsitter near Kisii University"></div>
                 <div class="field"><label for="mission-type">House type</label><input id="mission-type" required maxlength="80" placeholder="Bedsitter"></div>

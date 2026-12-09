@@ -8,8 +8,27 @@ const root = document.getElementById('mission-public-list');
 
 function listingCard(listing) {
     const card = el('article', { className: 'property-card mission-public-card' });
-    const photo = listing.image_urls?.[0];
-    if (photo) card.append(el('img', { className: 'mission-thumb', attrs: { src: photo, alt: listing.title, loading: 'lazy' } }));
+    const photos = Array.isArray(listing.image_urls) ? listing.image_urls.filter(url => typeof url === 'string') : [];
+    if (photos.length) {
+        let activePhoto = 0;
+        const image = el('img', { className: 'mission-thumb', attrs: { src: photos[0], alt: `${listing.title} photo 1 of ${photos.length}`, loading: 'lazy' } });
+        const gallery = el('div', { className: 'mission-gallery' }, [image]);
+        if (photos.length > 1) {
+            const count = el('span', { className: 'mission-gallery-count', text: `1 / ${photos.length}` });
+            const showPhoto = (step) => {
+                activePhoto = (activePhoto + step + photos.length) % photos.length;
+                image.src = photos[activePhoto];
+                image.alt = `${listing.title} photo ${activePhoto + 1} of ${photos.length}`;
+                count.textContent = `${activePhoto + 1} / ${photos.length}`;
+            };
+            gallery.append(
+                el('button', { className: 'mission-gallery-arrow mission-gallery-prev', text: '‹', attrs: { type: 'button', 'aria-label': 'Previous photo' }, on: { click: () => showPhoto(-1) } }),
+                el('button', { className: 'mission-gallery-arrow mission-gallery-next', text: '›', attrs: { type: 'button', 'aria-label': 'Next photo' }, on: { click: () => showPhoto(1) } }),
+                count
+            );
+        }
+        card.append(gallery);
+    }
     card.append(el('span', { className: 'chip chip-verified', text: 'Confirmed vacant' }));
     card.append(el('h2', { className: 'property-name mission-card-title', text: listing.title }));
     card.append(el('p', { className: 'card-meta', text: `${listing.house_type} · ${listing.area}` }));

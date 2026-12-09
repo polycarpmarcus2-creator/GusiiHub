@@ -16,6 +16,21 @@ export function addMissionLead(body) {
     return apiRequest('/mission/admin/leads', { method: 'POST', body });
 }
 
+export function analyzeMissionFrames(frames) {
+    const body = new FormData();
+    body.append('permission_confirmed', 'true');
+    frames.forEach(frame => body.append('frames', frame, frame.name));
+    return apiRequest('/mission/admin/analyze-frames', { method: 'POST', body });
+}
+
+export function addMissionVideoLead(lead, frames) {
+    const body = new FormData();
+    body.append('permission_confirmed', 'true');
+    for (const [key, value] of Object.entries(lead)) body.append(key, String(value ?? ''));
+    frames.forEach(frame => body.append('frames', frame, frame.name));
+    return apiRequest('/mission/admin/video-leads', { method: 'POST', body });
+}
+
 export function reviewMissionLead(id, body) {
     return apiRequest(`/mission/admin/leads/${id}`, { method: 'PATCH', body });
 }
