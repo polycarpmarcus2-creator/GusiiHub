@@ -8,6 +8,7 @@ import { showToast } from '../components/toast.js';
 import { requireRole } from '../utils/guard.js';
 import { el, clear } from '../utils/dom.js';
 import { formatMoney } from '../utils/format.js';
+import { navigateWithTransition } from '../utils/navigation.js';
 
 const root = document.getElementById('manage-root');
 const propertyId = new URLSearchParams(window.location.search).get('id');
@@ -333,7 +334,7 @@ async function removeThisProperty(property) {
 
     try {
         await deleteProperty(property.id);
-        window.location.href = 'landlord-dashboard.html';
+        navigateWithTransition('landlord-dashboard.html');
     } catch (error) {
         showToast(error.message, 'error');
     }

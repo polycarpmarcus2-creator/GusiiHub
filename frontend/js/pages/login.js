@@ -4,6 +4,7 @@ import { renderNavbar } from '../components/navbar.js';
 import { setToken, setUser } from '../utils/storage.js';
 import { getSafeNext } from '../utils/redirect.js';
 import { addPasswordToggle } from '../utils/passwordToggle.js';
+import { navigateWithTransition } from '../utils/navigation.js';
 
 const form = document.getElementById('login-form');
 const emailInput = document.getElementById('login-email');
@@ -28,7 +29,7 @@ form.addEventListener('submit', async (event) => {
         setToken(data.token);
         setUser(data.user);
 
-        window.location.href = getSafeNext('index.html');
+        navigateWithTransition(getSafeNext('index.html'));
     } catch (error) {
         errorBox.textContent = error.message;
         errorBox.hidden = false;

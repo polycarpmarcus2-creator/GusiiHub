@@ -3,6 +3,7 @@ import { formatMoney } from '../utils/format.js';
 import { saveListing, unsaveListing } from '../api/listings.api.js';
 import { getToken } from '../utils/storage.js';
 import { showToast } from './toast.js';
+import { navigateWithTransition } from '../utils/navigation.js';
 
 export function createListingCard(listing, { isSaved = false, onUnsave = null } = {}) {
     const image = listing.cover_photo
@@ -72,7 +73,7 @@ export function createListingCard(listing, { isSaved = false, onUnsave = null } 
 
         if (!getToken()) {
             const next = window.location.pathname.split('/').pop() + window.location.search;
-            window.location.href = `login.html?next=${encodeURIComponent(next)}`;
+            navigateWithTransition(`login.html?next=${encodeURIComponent(next)}`);
             return;
         }
 
@@ -99,7 +100,7 @@ export function createListingCard(listing, { isSaved = false, onUnsave = null } 
         } catch (error) {
             if (error.status === 401) {
                 const next = window.location.pathname.split('/').pop() + window.location.search;
-                window.location.href = `login.html?next=${encodeURIComponent(next)}`;
+                navigateWithTransition(`login.html?next=${encodeURIComponent(next)}`);
             } else if (error.status === 409) {
                 favouriteButton.classList.add('is-favourite');
                 favouriteButton.setAttribute('aria-pressed', 'true');

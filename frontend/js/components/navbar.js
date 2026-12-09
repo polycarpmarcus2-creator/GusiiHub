@@ -1,4 +1,5 @@
 import { el, clear } from '../utils/dom.js';
+import { installNavigationTransitions, navigateWithTransition } from '../utils/navigation.js';
 import { getToken, getUser, setUser, clearSession } from '../utils/storage.js';
 import { fetchMe } from '../api/auth.api.js';
 
@@ -60,7 +61,7 @@ function logout() {
     } catch (error) {
         console.warn('Could not clear the saved session:', error);
     }
-    window.location.assign('index.html');
+    navigateWithTransition('index.html', { replace: true });
 }
 
 function closeMenu() {
@@ -73,6 +74,7 @@ function setupGlobalListeners() {
     }
 
     listenersReady = true;
+    installNavigationTransitions();
 
     document.addEventListener('click', (event) => {
         const clickedInside = menuPanel && menuButton

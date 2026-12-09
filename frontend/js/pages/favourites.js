@@ -3,6 +3,7 @@ import { renderNavbar } from '../components/navbar.js';
 import { createListingCard } from '../components/listingCard.js';
 import { getToken } from '../utils/storage.js';
 import { el, clear } from '../utils/dom.js';
+import { navigateWithTransition } from '../utils/navigation.js';
 
 const root = document.getElementById('favourites-root');
 
@@ -11,7 +12,7 @@ async function loadFavourites() {
 
     if (!getToken()) {
         const next = `favourites.html${window.location.search}`;
-        window.location.href = `login.html?next=${encodeURIComponent(next)}`;
+        navigateWithTransition(`login.html?next=${encodeURIComponent(next)}`);
         return;
     }
 

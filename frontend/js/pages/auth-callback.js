@@ -1,5 +1,6 @@
 import { fetchMe } from '../api/auth.api.js';
 import { setToken, setUser, clearSession } from '../utils/storage.js';
+import { navigateWithTransition } from '../utils/navigation.js';
 
 const message = document.getElementById('callback-message');
 
@@ -18,7 +19,7 @@ async function finishLogin() {
     try {
         const data = await fetchMe();
         setUser(data.user);
-        window.location.href = 'index.html';
+        navigateWithTransition('index.html');
     } catch (error) {
         clearSession();
         message.textContent = error.message;

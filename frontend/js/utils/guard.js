@@ -1,12 +1,13 @@
 import { fetchMe } from '../api/auth.api.js';
 import { getToken, setUser } from './storage.js';
 import { el, clear } from './dom.js';
+import { navigateWithTransition } from './navigation.js';
 
 function goToLogin() {
     const page = window.location.pathname.split('/').pop() || 'index.html';
     const next = `${page}${window.location.search}`;
 
-    window.location.href = `login.html?next=${encodeURIComponent(next)}`;
+    navigateWithTransition(`login.html?next=${encodeURIComponent(next)}`);
 }
 
 function showBlocked(message) {

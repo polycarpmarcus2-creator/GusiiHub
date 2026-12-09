@@ -4,6 +4,7 @@ import { showToast } from '../components/toast.js';
 import { el, clear } from '../utils/dom.js';
 import { formatMoney } from '../utils/format.js';
 import { getToken } from '../utils/storage.js';
+import { navigateWithTransition } from '../utils/navigation.js';
 
 const root = document.getElementById('listing-root');
 const listingId = new URLSearchParams(window.location.search).get('id');
@@ -18,7 +19,7 @@ function showMessage(text) {
 
 function goToLogin() {
     const next = `listing.html?id=${listingId}`;
-    window.location.href = `login.html?next=${encodeURIComponent(next)}`;
+    navigateWithTransition(`login.html?next=${encodeURIComponent(next)}`);
 }
 
 function describeUtility(name, included, cost) {
