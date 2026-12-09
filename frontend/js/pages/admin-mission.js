@@ -2,7 +2,7 @@ import { startAdminPage } from '../utils/adminPage.js';
 import { el, clear } from '../utils/dom.js';
 import { showToast } from '../components/toast.js';
 import {
-    fetchMissionLeads, addMissionLead, reviewMissionLead,
+    fetchMissionLeads, addMissionLead, addMissionVideoLead, analyzeMissionFrames, reviewMissionLead,
     fetchMissionInquiries, updateMissionInquiry
 } from '../api/mission.api.js';
 
@@ -10,16 +10,171 @@ const form = document.getElementById('mission-lead-form');
 const leadRoot = document.getElementById('mission-lead-list');
 const inquiryRoot = document.getElementById('mission-inquiry-list');
 const errorBox = document.getElementById('mission-form-error');
+const videoInput = document.getElementById('mission-video');
+const extractButton = document.getElementById('mission-extract-video');
+const analyzeButton = document.getElementById('mission-analyze-ai');
+const consentInput = document.getElementById('mission-ai-consent');
+const videoStatus = document.getElementById('mission-video-status');
+const frameRoot = document.getElementById('mission-video-frames');
+let extractedFrames = [];
+
+function clearExtractedFrames() {
+    for (const frame of extractedFrames) URL.revokeObjectURL(frame.previewUrl);
+    extractedFrames = [];
+    frameRoot.replaceChildren();
+    analyzeButton.disabled = true;
+}
+
+function renderFrames() {
+    frameRoot.replaceChildren();
+    extractedFrames.forEach((frame, index) => {
+        const card = el('div', { className: 'mission-frame-option' });
+        const image = el('img', { attrs: { src: frame.previewUrl, alt: `Video frame ${index + 1}` } });
+        const checkbox = el('input', { attrs: { type: 'checkbox', 'aria-label': `Use frame ${index + 1} as a property photo` } });
+        checkbox.checked = frame.selected;
+        checkbox.addEventListener('change', () => {
+            frame.selected = checkbox.checked;
+            analyzeButton.disabled = !extractedFrames.some(item => item.selected);
+        });
+        card.append(image, el('label', {}, [checkbox, document.createTextNode(`Use frame ${index + 1}`)]));
+        frameRoot.append(card);
+    });
+    analyzeButton.disabled = !extractedFrames.some(frame => frame.selected);
+}
+
+function seekTo(video, time) {
+    return new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('The video could not be scanned. Try another file.')), 10000);
+        video.addEventListener('seeked', () => { clearTimeout(timeout); resolve(); }, { once: true });
+        video.currentTime = time;
+    });
+}
+
+function canvasFrame(video, index) {
+    const scale = Math.min(1, 768 / video.videoWidth);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    return new Promise((resolve, reject) => canvas.toBlob(blob => {
+        if (!blob) return reject(new Error('Could not extract a frame from the video'));
+        const file = new File([blob], `mission-frame-${index + 1}.jpg`, { type: 'image/jpeg' });
+        resolve({ file, previewUrl: URL.createObjectURL(blob), selected: true });
+    }, 'image/jpeg', 0.76));
+}
+
+videoInput.addEventListener('change', () => {
+    clearExtractedFrames();
+    videoStatus.textContent = '';
+    extractButton.disabled = !videoInput.files?.[0];
+});
+
+extractButton.addEventListener('click', async () => {
+    const file = videoInput.files?.[0];
+    if (!file) return;
+    clearExtractedFrames();
+    if (file.size > 100 * 1024 * 1024) {
+        videoStatus.textContent = 'Choose a video smaller than 100 MB.';
+        return;
+    }
+    extractButton.disabled = true;
+    videoStatus.textContent = 'Reading video and extracting sample frames…';
+    const video = document.createElement('video');
+    const sourceUrl = URL.createObjectURL(file);
+    video.preload = 'metadata';
+    video.muted = true;
+    video.src = sourceUrl;
+    try {
+        await new Promise((resolve, reject) => {
+            video.addEventListener('loadedmetadata', resolve, { once: true });
+            video.addEventListener('error', () => reject(new Error('This video format could not be read by your browser.')), { once: true });
+        });
+        if (!Number.isFinite(video.duration) || video.duration <= 0 || video.duration > 120) {
+            throw new Error('Choose a video that is 2 minutes or shorter.');
+        }
+        const count = Math.min(8, Math.max(1, Math.ceil(video.duration / 12)));
+        const times = Array.from({ length: count }, (_, index) => count === 1
+            ? video.duration / 2
+            : Math.min(video.duration - 0.15, 0.15 + index * (video.duration - 0.3) / (count - 1)));
+        for (let index = 0; index < times.length; index++) {
+            await seekTo(video, times[index]);
+            extractedFrames.push(await canvasFrame(video, index));
+        }
+        renderFrames();
+        videoStatus.textContent = `${extractedFrames.length} frames extracted. Choose clear property views before AI analysis.`;
+    } catch (error) {
+        clearExtractedFrames();
+        videoStatus.textContent = error.message;
+    } finally {
+        URL.revokeObjectURL(sourceUrl);
+        extractButton.disabled = false;
+        video.removeAttribute('src');
+        video.load();
+    }
+});
+
+analyzeButton.addEventListener('click', async () => {
+    const selected = extractedFrames.filter(frame => frame.selected).map(frame => frame.file);
+    if (!selected.length) return;
+    if (!consentInput.checked) {
+        videoStatus.textContent = 'Confirm that you have permission to process these frames through the configured AI service.';
+        return;
+    }
+    analyzeButton.disabled = true;
+    videoStatus.textContent = 'AI is reading the selected frames. This may take a few seconds…';
+    try {
+        const selectedItems = extractedFrames.filter(frame => frame.selected);
+        const result = await analyzeMissionFrames(selected);
+        const details = result.details || {};
+        document.getElementById('mission-title').value = details.title || '';
+        document.getElementById('mission-type').value = details.house_type || '';
+        document.getElementById('mission-area').value = details.area || '';
+        document.getElementById('mission-rent').value = details.rent_amount ?? '';
+        document.getElementById('mission-poster').value = details.poster_name || '';
+        document.getElementById('mission-contact').value = details.poster_contact || '';
+        document.getElementById('mission-description').value = details.description || '';
+        if (Array.isArray(details.recommended_frame_indexes) && details.recommended_frame_indexes.length) {
+            const recommended = new Set(details.recommended_frame_indexes);
+            extractedFrames.forEach(frame => { frame.selected = false; });
+            selectedItems.forEach((frame, index) => { frame.selected = recommended.has(index); });
+            renderFrames();
+        }
+        videoStatus.textContent = `${result.provider} prepared a draft. Review and correct every field, then save it as an unverified lead.`;
+    } catch (error) {
+        videoStatus.textContent = `${error.message} You can still fill the form manually.`;
+    } finally {
+        analyzeButton.disabled = !extractedFrames.some(frame => frame.selected);
+    }
+});
 
 function leadCard(lead) {
     const status = `${lead.verification_status} · ${lead.availability_status}${lead.is_published ? ' · public' : ''}`;
-    const photo = lead.image_urls?.[0];
+    const photos = Array.isArray(lead.image_urls) ? lead.image_urls.filter(url => typeof url === 'string') : [];
     const row = el('article', { className: 'property-card mission-lead-card' });
     row.append(el('div', { className: 'property-card-top' }, [
         el('h3', { className: 'property-name', text: lead.title }),
         el('span', { className: `chip ${lead.verification_status === 'verified' ? 'chip-verified' : lead.verification_status === 'rejected' ? 'chip-rejected' : 'chip-pending'}`, text: status })
     ]));
-    if (photo) row.append(el('img', { className: 'mission-thumb', attrs: { src: photo, alt: lead.title, loading: 'lazy' } }));
+    if (photos.length) {
+        let activePhoto = 0;
+        const image = el('img', { className: 'mission-thumb', attrs: { src: photos[0], alt: `${lead.title} photo 1 of ${photos.length}`, loading: 'lazy' } });
+        const gallery = el('div', { className: 'mission-gallery' }, [image]);
+        if (photos.length > 1) {
+            const count = el('span', { className: 'mission-gallery-count', text: `1 / ${photos.length}` });
+            const showPhoto = (step) => {
+                activePhoto = (activePhoto + step + photos.length) % photos.length;
+                image.src = photos[activePhoto];
+                image.alt = `${lead.title} photo ${activePhoto + 1} of ${photos.length}`;
+                count.textContent = `${activePhoto + 1} / ${photos.length}`;
+            };
+            gallery.append(
+                el('button', { className: 'mission-gallery-arrow mission-gallery-prev', text: '‹', attrs: { type: 'button', 'aria-label': 'Previous photo' }, on: { click: () => showPhoto(-1) } }),
+                el('button', { className: 'mission-gallery-arrow mission-gallery-next', text: '›', attrs: { type: 'button', 'aria-label': 'Next photo' }, on: { click: () => showPhoto(1) } }),
+                count
+            );
+        }
+        row.append(gallery);
+    }
     row.append(el('p', { className: 'card-meta', text: `${lead.house_type} · ${lead.area} · KSh ${Number(lead.rent_amount).toLocaleString()} / month` }));
     if (lead.possible_duplicate) row.append(el('p', { className: 'notice', text: 'Possible duplicate: check its phone, photos, area and rent before publishing.' }));
     row.append(el('p', { text: lead.description || 'No description provided.' }));
@@ -31,10 +186,18 @@ function leadCard(lead) {
         el('p', { className: 'muted', text: `${lead.inquiry_count || 0} student inquiries` })
     ]));
     const actions = el('div', { className: 'card-actions' });
+    const publishBlocked = !lead.is_published && (lead.verification_status !== 'verified' || lead.availability_status !== 'vacant');
+    const publishButton = el('button', {
+        className: 'button button-secondary',
+        text: lead.is_published ? 'Unpublish' : 'Publish',
+        attrs: { type: 'button' },
+        on: { click: () => act(() => reviewMissionLead(lead.id, { is_published: !lead.is_published })) }
+    });
+    publishButton.disabled = publishBlocked;
     actions.append(
         el('button', { className: 'button button-secondary', text: 'Confirm vacant', attrs: { type: 'button' }, on: { click: () => act(() => reviewMissionLead(lead.id, { verification_status: 'verified', availability_status: 'vacant' })) } }),
         el('button', { className: 'button button-secondary', text: 'Mark occupied', attrs: { type: 'button' }, on: { click: () => act(() => reviewMissionLead(lead.id, { availability_status: 'occupied', is_published: false })) } }),
-        el('button', { className: 'button button-secondary', text: lead.is_published ? 'Unpublish' : 'Publish', attrs: { type: 'button', disabled: !lead.is_published && (lead.verification_status !== 'verified' || lead.availability_status !== 'vacant') }, on: { click: () => act(() => reviewMissionLead(lead.id, { is_published: !lead.is_published })) } }),
+        publishButton,
         el('button', { className: 'button button-danger', text: 'Reject', attrs: { type: 'button' }, on: { click: () => act(() => reviewMissionLead(lead.id, { verification_status: 'rejected', is_published: false })) } })
     );
     row.append(actions);
@@ -101,10 +264,20 @@ form.addEventListener('submit', async (event) => {
         admin_notes: document.getElementById('mission-notes').value.trim()
     };
     const submit = form.querySelector('[type="submit"]');
+    const selectedFrames = extractedFrames.filter(frame => frame.selected).map(frame => frame.file);
+    if (selectedFrames.length && !consentInput.checked) {
+        errorBox.textContent = 'Confirm you have permission to use these property photos before saving them.';
+        errorBox.hidden = false;
+        return;
+    }
     submit.disabled = true;
     try {
-        await addMissionLead(body);
+        if (selectedFrames.length) await addMissionVideoLead(body, selectedFrames);
+        else await addMissionLead(body);
         form.reset();
+        clearExtractedFrames();
+        videoStatus.textContent = '';
+        extractButton.disabled = true;
         showToast('Unverified lead saved privately', 'success');
         await load();
     } catch (error) {
