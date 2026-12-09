@@ -4,6 +4,8 @@ import {
 } from '../models/mission.model.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { cleanText, toPositiveInteger, toNonNegativeNumber } from '../utils/parse.js';
+import { extractMissionDetails } from '../services/missionAi.services.js';
+import { isStorageConfigured, uploadImageBuffer, deleteImage } from '../services/cloudinary.services.js';
 
 const VALID_PLATFORMS = ['manual', 'facebook', 'tiktok', 'whatsapp', 'other'];
 const VALID_VERIFY = ['pending', 'verified', 'rejected'];
@@ -28,6 +30,47 @@ export const submitMissionInquiry = asyncHandler(async (req, res) => {
 
 export const listMissionLeads = asyncHandler(async (req, res) => {
     res.json(await getAdminMissionLeads());
+});
+
+export const analyzeMissionFrames = asyncHandler(async (req, res) => {
+    const frames = req.files || [];
+    if (!frames.length || frames.length > 8) return res.status(400).json({ error: 'Upload between 1 and 8 extracted frames' });
+    if (req.body?.permission_confirmed !== 'true') return res.status(400).json({ error: 'Confirm you have permission to process these video frames' });
+    const result = await extractMissionDetails(frames.map(file => ({ buffer: file.buffer, mimetype: file.mimetype })));
+    res.json(result);
+});
+
+export const addMissionVideoLead = asyncHandler(async (req, res) => {
+    const files = req.files || [];
+    if (!files.length || files.length > 8) return res.status(400).json({ error: 'Select between 1 and 8 property frames' });
+    if (!isStorageConfigured()) return res.status(503).json({ error: 'Photo storage is not configured. Set the Cloudinary environment variables first.' });
+    const body = req.body || {};
+    if (body.permission_confirmed !== 'true') return res.status(400).json({ error: 'Confirm you have permission to use these property photos' });
+    const title = cleanText(body.title);
+    const houseType = cleanText(body.house_type);
+    const area = cleanText(body.area);
+    const rent = toNonNegativeNumber(body.rent_amount);
+    const posterContact = cleanText(body.poster_contact);
+    const platform = cleanText(body.source_platform) || 'manual';
+    if (!title || !houseType || !area || rent === null || !posterContact) return res.status(400).json({ error: 'Complete the title, house type, Kisii area, rent and poster contact before saving' });
+    if (!/kisii/i.test(area)) return res.status(400).json({ error: 'Mission leads must be located in or around Kisii town. Include Kisii in the area.' });
+    if (!VALID_PLATFORMS.includes(platform)) return res.status(400).json({ error: 'Unsupported source platform' });
+
+    const uploaded = [];
+    try {
+        for (const file of files) uploaded.push(await uploadImageBuffer(file.buffer, 'gusiihub/mission'));
+        const lead = await createMissionLead({
+            title, house_type: houseType, area, rent_amount: rent,
+            description: cleanText(body.description), image_urls: uploaded.map(image => image.url),
+            source_platform: platform, source_url: cleanText(body.source_url),
+            poster_name: cleanText(body.poster_name), poster_contact: posterContact,
+            admin_notes: cleanText(body.admin_notes)
+        }, req.user.id);
+        res.status(201).json({ lead });
+    } catch (error) {
+        await Promise.allSettled(uploaded.map(image => deleteImage(image.publicId)));
+        throw error;
+    }
 });
 
 export const addMissionLead = asyncHandler(async (req, res) => {
