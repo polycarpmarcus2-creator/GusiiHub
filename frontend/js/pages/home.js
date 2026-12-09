@@ -17,6 +17,57 @@ const resetButton = document.getElementById('filter-reset');
 const resultsSummary = document.getElementById('results-summary');
 const listingGrid = document.getElementById('listing-grid');
 const pagination = document.getElementById('pagination');
+const hero = document.querySelector('.hero');
+const heroPhotos = [
+    new URL('../../assets/images/Kisii University Main Campus_ Visitor Highlights &___.jpg', import.meta.url).href,
+    new URL('../../assets/images/kisii university.jpg', import.meta.url).href,
+    new URL('../../assets/images/Rooftop kisii university Information and Communication_.jpg', import.meta.url).href,
+    new URL('../../assets/images/I  ❤️ Kisii.jpg', import.meta.url).href
+];
+
+function startHeroPhotoRotation() {
+    if (!hero || !heroPhotos.length) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeImage = null;
+    let photoIndex = 0;
+    let changing = false;
+
+    const displayPhoto = async (index) => {
+        const image = new Image();
+        image.className = 'hero-photo';
+        image.alt = '';
+        image.setAttribute('aria-hidden', 'true');
+        image.decoding = 'async';
+        image.src = heroPhotos[index];
+        try {
+            await image.decode();
+        } catch {
+            return false;
+        }
+
+        const previousImage = activeImage;
+        hero.append(image);
+        requestAnimationFrame(() => image.classList.add('is-visible'));
+        activeImage = image;
+        photoIndex = index;
+        if (previousImage) {
+            previousImage.classList.remove('is-visible');
+            window.setTimeout(() => previousImage.remove(), reducedMotion ? 0 : 950);
+        }
+        return true;
+    };
+
+    displayPhoto(0);
+    if (!reducedMotion && heroPhotos.length > 1) {
+        window.setInterval(async () => {
+            if (changing) return;
+            changing = true;
+            await displayPhoto((photoIndex + 1) % heroPhotos.length);
+            changing = false;
+        }, 6500);
+    }
+}
 
 let currentPage = 1;
 
@@ -131,5 +182,6 @@ resetButton.addEventListener('click', () => {
 });
 
 renderNavbar();
+startHeroPhotoRotation();
 loadListingTypes();
 loadListings();

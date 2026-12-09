@@ -1,16 +1,42 @@
 .hero {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     padding: 42px clamp(22px, 5vw, 56px);
     margin: 4px 0 18px;
     color: #fff;
     border-radius: 18px;
-    background: linear-gradient(122deg, #102c43 0%, #1f4e78 56%, #526e88 100%);
+    background: #17344f;
     box-shadow: 0 12px 30px rgb(18 45 67 / 18%);
 }
 
+.hero::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: linear-gradient(105deg, rgb(9 28 45 / 88%) 0%, rgb(18 48 72 / 72%) 58%, rgb(18 48 72 / 42%) 100%);
+    content: '';
+    pointer-events: none;
+}
+
+.hero-photo {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 950ms ease;
+    pointer-events: none;
+}
+
+.hero-photo.is-visible { opacity: 1; }
+.hero > :not(.hero-photo) { position: relative; z-index: 2; }
+
 .hero::after {
     position: absolute;
+    z-index: 1;
     right: -90px;
     bottom: -210px;
     width: 420px;
@@ -759,6 +785,10 @@
 @media (prefers-reduced-motion: reduce) {
     .skeleton-block { animation: none; background: var(--skeleton-base, #eceef1); }
 }
+@media (prefers-reduced-motion: reduce) {
+    .hero-photo { transition: none; }
+}
+
 @media (max-width: 600px) {
     .skeleton-grid { grid-template-columns: 1fr; }
 }
