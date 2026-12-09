@@ -34,6 +34,35 @@ export async function createMissionLead(data, adminId) {
     return result.rows[0];
 }
 
+export async function createMissionSource(sourcePlatform, sourceUrl, adminId) {
+    const result = await pool.query(`
+        INSERT INTO mission_source_links (source_platform, source_url, created_by)
+        VALUES ($1, $2, $3)
+        ON CONFLICT (source_url) DO UPDATE SET source_url = EXCLUDED.source_url
+        RETURNING id, source_platform, source_url, status, admin_notes, created_by, created_at, updated_at
+    `, [sourcePlatform, sourceUrl, adminId]);
+    return result.rows[0];
+}
+
+export async function getMissionSources() {
+    const result = await pool.query(`
+        SELECT id, source_platform, source_url, status, admin_notes, created_by, created_at, updated_at
+        FROM mission_source_links
+        ORDER BY CASE status WHEN 'new' THEN 0 ELSE 1 END, created_at DESC
+    `);
+    return result.rows;
+}
+
+export async function updateMissionSource(id, status, adminNotes) {
+    const result = await pool.query(`
+        UPDATE mission_source_links
+        SET status = $2, admin_notes = COALESCE($3, admin_notes), updated_at = NOW()
+        WHERE id = $1
+        RETURNING id, source_platform, source_url, status, admin_notes, created_by, created_at, updated_at
+    `, [id, status, adminNotes ?? null]);
+    return result.rows[0];
+}
+
 export async function getAdminMissionLeads() {
     const result = await pool.query(`
         SELECT ${LEAD_FIELDS},

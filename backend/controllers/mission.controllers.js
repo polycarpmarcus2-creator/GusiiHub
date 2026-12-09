@@ -1,6 +1,7 @@
 import {
     getPublicMissionLeads, createMissionLead, getAdminMissionLeads,
-    updateMissionLead, createMissionInquiry, getMissionInquiries, updateMissionInquiry
+    updateMissionLead, createMissionInquiry, getMissionInquiries, updateMissionInquiry,
+    createMissionSource, getMissionSources, updateMissionSource
 } from '../models/mission.model.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { cleanText, toPositiveInteger, toNonNegativeNumber } from '../utils/parse.js';
@@ -30,6 +31,35 @@ export const submitMissionInquiry = asyncHandler(async (req, res) => {
 
 export const listMissionLeads = asyncHandler(async (req, res) => {
     res.json(await getAdminMissionLeads());
+});
+
+export const saveMissionSource = asyncHandler(async (req, res) => {
+    const sourcePlatform = cleanText(req.body?.source_platform);
+    const sourceUrl = cleanText(req.body?.source_url);
+    if (!sourcePlatform || !['facebook', 'tiktok', 'whatsapp', 'other'].includes(sourcePlatform)) {
+        return res.status(400).json({ error: 'Choose a supported social source' });
+    }
+    if (!sourceUrl || sourceUrl.length > 2000) return res.status(400).json({ error: 'Enter a valid post link' });
+    let parsedUrl;
+    try { parsedUrl = new URL(sourceUrl); } catch { return res.status(400).json({ error: 'Enter a valid post link' }); }
+    if (parsedUrl.protocol !== 'https:') return res.status(400).json({ error: 'Post links must use https://' });
+    const source = await createMissionSource(sourcePlatform, parsedUrl.toString(), req.user.id);
+    res.status(201).json({ source });
+});
+
+export const listMissionSources = asyncHandler(async (req, res) => {
+    res.json(await getMissionSources());
+});
+
+export const reviewMissionSource = asyncHandler(async (req, res) => {
+    const id = toPositiveInteger(req.params.id);
+    const status = req.body?.status;
+    if (id === null) return res.status(400).json({ error: 'Source id must be a positive number' });
+    if (!['new', 'reviewed', 'converted', 'rejected'].includes(status)) return res.status(400).json({ error: 'Invalid source status' });
+    const notes = req.body?.admin_notes === undefined ? null : (cleanText(req.body.admin_notes) ?? '');
+    const source = await updateMissionSource(id, status, notes);
+    if (!source) return res.status(404).json({ error: 'Saved post link not found' });
+    res.json({ source });
 });
 
 export const analyzeMissionFrames = asyncHandler(async (req, res) => {
