@@ -22,7 +22,11 @@ const heroPhotos = [
     new URL('../../assets/images/Kisii University Main Campus_ Visitor Highlights &___.jpg', import.meta.url).href,
     new URL('../../assets/images/kisii university.jpg', import.meta.url).href,
     new URL('../../assets/images/Rooftop kisii university Information and Communication_.jpg', import.meta.url).href,
-    new URL('../../assets/images/I  ❤️ Kisii.jpg', import.meta.url).href
+    new URL('../../assets/images/I  ❤️ Kisii.jpg', import.meta.url).href,
+    new URL('../../assets/images/📍☦️.jpg', import.meta.url).href,
+    new URL('../../assets/images/1055531231427833545.jpg', import.meta.url).href,
+    new URL('../../assets/images/🌄.jpg', import.meta.url).href,
+    new URL('../../assets/images/744149538477379050.jpg', import.meta.url).href
 ];
 
 function startHeroPhotoRotation() {
