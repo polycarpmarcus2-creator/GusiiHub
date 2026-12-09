@@ -10,14 +10,15 @@ export function createListingCard(listing, { isSaved = false, onUnsave = null } 
             className: 'card-image',
             attrs: { src: listing.cover_photo, alt: listing.title, loading: 'lazy' }
         })
-        : el('div', { className: 'card-image card-image-empty', text: 'No photo yet' });
+        : el('div', { className: 'card-image card-image-empty' }, [
+            el('i', { className: 'fa-regular fa-image', attrs: { 'aria-hidden': 'true' } }),
+            el('span', { text: 'Photos coming soon' })
+        ]);
 
     const badge = el('span', {
         className: `badge badge-${listing.status}`,
         text: listing.status === 'vacant' ? 'Vacant' : 'Occupied'
     });
-
-    const meta = [listing.house_type, listing.area].filter(Boolean).join(' · ');
 
     const extras = [];
 
@@ -29,14 +30,34 @@ export function createListingCard(listing, { isSaved = false, onUnsave = null } 
         extras.push(`${listing.distance_km} km away`);
     }
 
+    const amenityNames = Array.isArray(listing.amenities) ? listing.amenities : [];
+    if (listing.water_included) extras.push('Water included');
+    const wifi = amenityNames.find(name => /wi[- ]?fi|wireless/i.test(name));
+    if (wifi) extras.push('Wi-Fi');
+    if (listing.electricity_included) extras.push('Power included');
+
+    const media = el('div', { className: 'card-media' }, [image, badge]);
+
     const link = el('a', { className: 'listing-card-link', attrs: { href: `listing.html?id=${listing.id}` } }, [
-        image,
+        media,
         el('div', { className: 'card-body' }, [
-            badge,
             el('h3', { className: 'card-title', text: listing.title }),
-            el('p', { className: 'card-price', text: formatMoney(listing.rent_amount) }),
-            el('p', { className: 'card-meta', text: meta }),
-            extras.length > 0 ? el('p', { className: 'card-meta', text: extras.join(' · ') }) : null
+            el('p', { className: 'card-price', text: `${formatMoney(listing.rent_amount)} / mo` }),
+            el('p', { className: 'card-meta card-location' }, [
+                el('i', { className: 'fa-solid fa-location-dot', attrs: { 'aria-hidden': 'true' } }),
+                document.createTextNode(` ${[listing.house_type, listing.area].filter(Boolean).join(' · ')}`)
+            ]),
+            extras.length > 0 ? el('div', { className: 'card-amenities' }, extras.map((item) => {
+                const icon = item === 'Water included' ? 'fa-droplet'
+                    : item === 'Wi-Fi' ? 'fa-wifi'
+                        : item === 'Power included' ? 'fa-bolt'
+                            : item.includes('km away') ? 'fa-person-walking'
+                                : 'fa-star';
+                return el('span', { className: 'card-amenity' }, [
+                    el('i', { className: `fa-solid ${icon}`, attrs: { 'aria-hidden': 'true' } }),
+                    document.createTextNode(item)
+                ]);
+            })) : null
         ])
     ]);
 

@@ -97,10 +97,18 @@ export async function getAllListings(filters = {}) {
             listings.title,
             listings.rent_amount::float AS rent_amount,
             listings.status,
+            listings.water_included,
+            listings.electricity_included,
             listing_types.name AS house_type,
             properties.id AS property_id,
             properties.name AS property_name,
             properties.area,
+            COALESCE((
+                SELECT json_agg(amenities.name ORDER BY amenities.name)
+                FROM listing_amenities
+                JOIN amenities ON amenities.id = listing_amenities.amenity_id
+                WHERE listing_amenities.listing_id = listings.id
+            ), '[]'::json) AS amenities,
             (
                 SELECT image_url FROM photos
                 WHERE photos.listing_id = listings.id

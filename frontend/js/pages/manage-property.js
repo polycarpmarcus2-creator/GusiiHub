@@ -26,20 +26,61 @@ async function runAction(action, successMessage) {
 }
 
 function changeRent(listing) {
-    const answer = window.prompt('New monthly rent (KSh):', listing.rent_amount);
+    const dialog = el('dialog', { className: 'rent-edit-dialog', attrs: { 'aria-labelledby': 'rent-edit-title' } });
+    const form = el('form', { className: 'rent-edit-card' });
+    const input = el('input', {
+        attrs: { type: 'number', min: '0', step: '0.01', required: '', value: String(listing.rent_amount), 'aria-label': 'New monthly rent in Kenyan shillings' }
+    });
+    const error = el('p', { className: 'rent-edit-error', attrs: { role: 'alert', hidden: '' } });
+    const cancel = el('button', { className: 'button button-secondary', text: 'Cancel', attrs: { type: 'button' } });
+    const save = el('button', { className: 'button', text: 'Save new rent', attrs: { type: 'submit' } });
 
-    if (answer === null) {
-        return;
-    }
-
-    const rent = Number(answer);
-
-    if (answer.trim() === '' || Number.isNaN(rent) || rent < 0) {
-        showToast('Enter a number of 0 or more', 'error');
-        return;
-    }
-
-    runAction(() => updateListing(listing.id, { rent_amount: rent }), 'Rent updated');
+    form.append(
+        el('div', { className: 'rent-edit-heading' }, [
+            el('span', { className: 'rent-edit-icon', attrs: { 'aria-hidden': 'true' } }, [el('i', { className: 'fa-solid fa-money-bill-wave' })]),
+            el('div', {}, [
+                el('h2', { text: 'Update monthly rent', attrs: { id: 'rent-edit-title' } }),
+                el('p', { className: 'muted', text: listing.title })
+            ])
+        ]),
+        el('label', { className: 'rent-edit-label', text: 'New rent (KSh) per month' }),
+        input,
+        error,
+        el('div', { className: 'rent-edit-actions' }, [cancel, save])
+    );
+    dialog.append(form);
+    document.body.append(dialog);
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const rent = Number(input.value);
+        if (input.value.trim() === '' || !Number.isFinite(rent) || rent < 0) {
+            error.textContent = 'Enter a valid rent of KSh 0 or more.';
+            error.hidden = false;
+            input.focus();
+            return;
+        }
+        save.disabled = true;
+        cancel.disabled = true;
+        error.hidden = true;
+        try {
+            await updateListing(listing.id, { rent_amount: rent });
+            dialog.close();
+            showToast('Rent updated successfully', 'success');
+            await loadListings();
+        } catch (requestError) {
+            error.textContent = requestError.message;
+            error.hidden = false;
+            save.disabled = false;
+            cancel.disabled = false;
+        }
+    });
+    dialog.showModal();
+    input.focus();
 }
 
 function removeThisListing(listing) {

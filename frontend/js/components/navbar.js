@@ -99,7 +99,9 @@ function getMenuGroups(user) {
         }];
     }
 
-    const groups = [{ title: null, links: [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']] }];
+    const generalLinks = [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']];
+    if (user.role === 'admin') generalLinks.splice(1, 1);
+    const groups = [{ title: null, links: generalLinks }];
 
     if (user.role === 'landlord') {
         groups.push({
@@ -117,8 +119,7 @@ function getMenuGroups(user) {
                 ['admin-reports.html', 'Reports', 'fa-flag'],
                 ['admin-users.html', 'Users', 'fa-users'],
                 ['admin-ads.html', 'Ads', 'fa-bullhorn'],
-                ['admin-registrations.html', 'Registrations', 'fa-clipboard-check'],
-                ['admin-mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']
+                ['admin-registrations.html', 'Registrations', 'fa-clipboard-check']
             ]
         });
     }

@@ -3,13 +3,16 @@ import { el, clear } from '../utils/dom.js';
 import { showToast } from '../components/toast.js';
 import {
     fetchMissionLeads, addMissionLead, addMissionVideoLead, analyzeMissionFrames, reviewMissionLead,
-    fetchMissionInquiries, updateMissionInquiry
+    fetchMissionInquiries, updateMissionInquiry, fetchMissionSources, addMissionSource, reviewMissionSource
 } from '../api/mission.api.js';
 
 const form = document.getElementById('mission-lead-form');
 const leadRoot = document.getElementById('mission-lead-list');
 const inquiryRoot = document.getElementById('mission-inquiry-list');
 const errorBox = document.getElementById('mission-form-error');
+const sourceForm = document.getElementById('mission-source-form');
+const sourceRoot = document.getElementById('mission-source-list');
+const sourceError = document.getElementById('mission-source-error');
 const videoInput = document.getElementById('mission-video');
 const extractButton = document.getElementById('mission-extract-video');
 const analyzeButton = document.getElementById('mission-analyze-ai');
@@ -224,6 +227,24 @@ function inquiryRow(inquiry) {
     return root;
 }
 
+function sourceRow(source) {
+    const row = el('article', { className: 'listing-row mission-source-row' });
+    const details = el('div', {}, [
+        el('strong', { text: `${source.source_platform} post · ${source.status}` }),
+        el('p', {}, [el('a', { text: source.source_url, attrs: { href: source.source_url, target: '_blank', rel: 'noopener noreferrer' } })]),
+        el('small', { className: 'muted', text: `Saved ${new Date(source.created_at).toLocaleString()}` })
+    ]);
+    const status = el('select', { attrs: { 'aria-label': `Review status for saved ${source.source_platform} post` } });
+    for (const value of ['new', 'reviewed', 'converted', 'rejected']) {
+        const option = el('option', { text: value, attrs: { value } });
+        option.selected = value === source.status;
+        status.append(option);
+    }
+    status.addEventListener('change', () => act(() => reviewMissionSource(source.id, { status: status.value })));
+    row.append(details, status);
+    return row;
+}
+
 async function act(action) {
     try {
         await action();
@@ -235,16 +256,51 @@ async function act(action) {
 
 async function load() {
     try {
-        const [leads, inquiries] = await Promise.all([fetchMissionLeads(), fetchMissionInquiries()]);
+        const [leadsResult, inquiriesResult, sourcesResult] = await Promise.allSettled([
+            fetchMissionLeads(), fetchMissionInquiries(), fetchMissionSources()
+        ]);
         clear(leadRoot);
         clear(inquiryRoot);
-        leadRoot.append(...(leads.length ? leads.map(leadCard) : [el('p', { className: 'state-message', text: 'No leads yet. Add one above from a post you have permission to use.' })]));
-        inquiryRoot.append(...(inquiries.length ? inquiries.map(inquiryRow) : [el('p', { className: 'state-message', text: 'No student inquiries yet.' })]));
+        if (leadsResult.status === 'fulfilled') {
+            const leads = leadsResult.value;
+            leadRoot.append(...(leads.length ? leads.map(leadCard) : [el('p', { className: 'state-message', text: 'No leads yet. Add one above from a post you have permission to use.' })]));
+        } else leadRoot.append(el('p', { className: 'state-message', text: leadsResult.reason.message }));
+        if (inquiriesResult.status === 'fulfilled') {
+            const inquiries = inquiriesResult.value;
+            inquiryRoot.append(...(inquiries.length ? inquiries.map(inquiryRow) : [el('p', { className: 'state-message', text: 'No student inquiries yet.' })]));
+        } else inquiryRoot.append(el('p', { className: 'state-message', text: inquiriesResult.reason.message }));
+        clear(sourceRoot);
+        if (sourcesResult.status === 'fulfilled') {
+            const sources = sourcesResult.value;
+            sourceRoot.append(...(sources.length ? sources.map(sourceRow) : [el('p', { className: 'state-message', text: 'No social post links saved yet.' })]));
+        } else sourceRoot.append(el('p', { className: 'state-message', text: `Saved links are unavailable until the Mission source-links SQL migration is applied: ${sourcesResult.reason.message}` }));
     } catch (error) {
         clear(leadRoot);
         leadRoot.append(el('p', { className: 'state-message', text: error.message }));
     }
 }
+
+sourceForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    sourceError.hidden = true;
+    const submit = sourceForm.querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+        await addMissionSource({
+            source_platform: document.getElementById('mission-source-platform').value,
+            source_url: document.getElementById('mission-source-url').value.trim()
+        });
+        sourceForm.reset();
+        document.getElementById('mission-source-platform').value = 'tiktok';
+        showToast('Post link saved to the private Mission inbox', 'success');
+        await load();
+    } catch (error) {
+        sourceError.textContent = error.message;
+        sourceError.hidden = false;
+    } finally {
+        submit.disabled = false;
+    }
+});
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault();

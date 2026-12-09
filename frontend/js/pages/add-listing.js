@@ -23,8 +23,20 @@ async function loadChoices() {
     try {
         const types = await fetchListingTypes();
 
+        if (!Array.isArray(types) || types.length === 0) {
+            throw new Error('No house types are set up yet. Ask the admin to run the listing-type seed SQL, then reload this page.');
+        }
+
+        const groups = new Map();
         for (const type of types) {
-            typeSelect.append(el('option', { text: type.name, attrs: { value: type.id } }));
+            const category = type.category || 'House types';
+            if (!groups.has(category)) {
+                const group = document.createElement('optgroup');
+                group.label = category;
+                groups.set(category, group);
+                typeSelect.append(group);
+            }
+            groups.get(category).append(el('option', { text: type.name, attrs: { value: type.id } }));
         }
 
         const amenities = await fetchAmenities();

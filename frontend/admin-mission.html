@@ -24,6 +24,19 @@
         <h1 class="page-title">Mission of GusiiHub</h1>
         <p class="muted">Collect housing leads, confirm they are real and vacant, then connect students through GusiiHub. Poster contacts stay visible to admins only.</p>
 
+        <section class="form-card mission-form" aria-labelledby="mission-sources-title">
+            <h2 id="mission-sources-title" class="section-title">Save a social post link</h2>
+            <p class="muted">Saving a link keeps it in this private admin inbox. GusiiHub cannot turn a TikTok or Facebook link into a listing by itself; open the post, confirm its details and use the video intake or lead form below.</p>
+            <form id="mission-source-form" class="form-grid">
+                <div class="field"><label for="mission-source-platform">Platform</label><select id="mission-source-platform" required><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="whatsapp">WhatsApp</option><option value="other">Other</option></select></div>
+                <div class="field field-wide"><label for="mission-source-url">Post link</label><input id="mission-source-url" type="url" required maxlength="2000" placeholder="https://..."></div>
+                <div class="field field-wide"><button class="button" type="submit">Save link privately</button></div>
+            </form>
+            <p id="mission-source-error" class="form-error" hidden></p>
+            <h3 class="section-title">Saved post links</h3>
+            <div id="mission-source-list"></div>
+        </section>
+
         <form id="mission-lead-form" class="form-card mission-form">
             <h2 class="section-title">Add an unverified lead</h2>
             <section class="mission-video-intake" aria-labelledby="mission-video-title">

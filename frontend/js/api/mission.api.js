@@ -12,6 +12,18 @@ export function fetchMissionLeads() {
     return apiRequest('/mission/admin/leads');
 }
 
+export function fetchMissionSources() {
+    return apiRequest('/mission/admin/sources');
+}
+
+export function addMissionSource(body) {
+    return apiRequest('/mission/admin/sources', { method: 'POST', body });
+}
+
+export function reviewMissionSource(id, body) {
+    return apiRequest(`/mission/admin/sources/${id}`, { method: 'PATCH', body });
+}
+
 export function addMissionLead(body) {
     return apiRequest('/mission/admin/leads', { method: 'POST', body });
 }
