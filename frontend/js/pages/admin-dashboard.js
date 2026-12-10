@@ -1,4 +1,4 @@
-import { fetchPendingProperties, fetchReports, fetchUsers, fetchFreeSlots } from '../api/admin.api.js';
+import { fetchPendingProperties, fetchReports, fetchUsers, fetchFreeSlots, fetchContactMessages } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
 import { el, clear } from '../utils/dom.js';
 import { showSkeleton } from '../utils/skeleton.js';
@@ -21,11 +21,12 @@ async function init() {
 
     showSkeleton(statRoot, { count: 4 });
     try {
-        const [pending, reports, users, slots] = await Promise.all([
+        const [pending, reports, users, slots, contactMessages] = await Promise.all([
             fetchPendingProperties(),
             fetchReports({ status: 'open', limit: 1 }),
             fetchUsers({ limit: 1 }),
-            fetchFreeSlots()
+            fetchFreeSlots(),
+            fetchContactMessages({ status: 'new', limit: 1 }).catch(() => ({ total: 0 }))
         ]);
 
         clear(statRoot);
@@ -33,7 +34,8 @@ async function init() {
             createStatLink('Properties waiting for a visit', pending.length, 'admin-pending.html'),
             createStatLink('Open reports', reports.total, 'admin-reports.html'),
             createStatLink('Users', users.total, 'admin-users.html'),
-            createStatLink('Free registrations left', slots.remaining, 'admin-registrations.html')
+            createStatLink('Free registrations left', slots.remaining, 'admin-registrations.html'),
+            createStatLink('New contact messages', contactMessages.total, 'admin-contact.html')
         ]));
     } catch (error) {
         clear(statRoot);

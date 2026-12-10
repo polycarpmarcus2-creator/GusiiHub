@@ -6,6 +6,7 @@ import {
 } from '../controllers/admin.controllers.js';
 import { createAd, editAd, removeAd ,listAllAds} from '../controllers/ads.controllers.js';
 import { authenticate } from '../middleware/authenticate.js';
+import { listContactMessages, changeContactMessage } from '../controllers/contact.controllers.js';
 import { requireRole } from '../middleware/requireRole.js';
 
 const router = Router();
@@ -17,6 +18,8 @@ router.post('/properties/:id/visits', recordVisit);
 router.patch('/properties/:id/verify', decideVerification);
 router.get('/ads', listAllAds);
 router.get('/reports', listReports);
+router.get('/contact-messages', listContactMessages);
+router.patch('/contact-messages/:id', changeContactMessage);
 router.patch('/reports/:id', resolveReport);
 
 router.get('/users', listUsers);

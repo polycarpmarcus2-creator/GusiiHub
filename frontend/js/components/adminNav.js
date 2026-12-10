@@ -7,6 +7,7 @@ const TABS = [
     ['admin-users.html', 'Users'],
     ['admin-ads.html', 'Ads'],
     ['admin-registrations.html', 'Registrations'],
+    ['admin-contact.html', 'Contact messages'],
     ['admin-mission.html', 'Mission of GusiiHub']
 ];
 

@@ -54,3 +54,10 @@ export function updateAd(id, body) {
 export function deleteAd(id) {
     return apiRequest(`/admin/ads/${id}`, { method: 'DELETE' });
 }
+export function fetchContactMessages(query) {
+    return apiRequest('/admin/contact-messages', { query });
+}
+
+export function updateContactMessage(id, body) {
+    return apiRequest(`/admin/contact-messages/${id}`, { method: 'PATCH', body });
+}

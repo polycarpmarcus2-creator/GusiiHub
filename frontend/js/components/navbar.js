@@ -97,12 +97,12 @@ function getMenuGroups(user, currentPage = '') {
     if (!user) {
         return [{
             title: null,
-            links: [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['login.html', 'Log in', 'fa-right-to-bracket'], ['register.html', 'Create an account', 'fa-user-plus']]
+            links: [['index.html', 'Home', 'fa-house'], ['about.html', 'About GusiiHub', 'fa-circle-info'], ['contact.html', 'Contact us', 'fa-envelope'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['login.html', 'Log in', 'fa-right-to-bracket'], ['register.html', 'Create an account', 'fa-user-plus']]
         }];
     }
 
-    const generalLinks = [['index.html', 'Home', 'fa-house'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']];
-    if (user.role === 'admin') generalLinks.splice(1, 1);
+    const generalLinks = [['index.html', 'Home', 'fa-house'], ['about.html', 'About GusiiHub', 'fa-circle-info'], ['contact.html', 'Contact us', 'fa-envelope'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']];
+    if (user.role === 'admin') generalLinks.splice(generalLinks.findIndex(([href]) => href === 'mission.html'), 1);
     const groups = [{ title: null, links: generalLinks }];
 
     if (user.role === 'landlord') {
@@ -119,7 +119,8 @@ function getMenuGroups(user, currentPage = '') {
             ['admin-reports.html', 'Reports', 'fa-flag'],
             ['admin-users.html', 'Users', 'fa-users'],
             ['admin-ads.html', 'Ads', 'fa-bullhorn'],
-            ['admin-registrations.html', 'Registrations', 'fa-clipboard-check']
+            ['admin-registrations.html', 'Registrations', 'fa-clipboard-check'],
+            ['admin-contact.html', 'Contact messages', 'fa-envelope']
         ];
         if (!currentPage.startsWith('admin-')) {
             adminLinks.push(['admin-mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']);

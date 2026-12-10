@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact GusiiHub | Rental help in Kisii</title>
+    <meta name="description" content="Contact the GusiiHub team about finding a rental in Kisii, your landlord listing, or support with the platform.">
+    <link rel="canonical" href="https://gusiihub-frontend.vercel.app/contact.html">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('gusiihub-theme') === 'dark' ? 'dark' : 'light'; }
+        catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+    <main class="page contact-page">
+        <section class="contact-heading">
+            <span class="about-kicker">We’re here to help</span>
+            <h1>Contact GusiiHub</h1>
+            <p>Ask about a listing, get help with your landlord account, or send general feedback.</p>
+        </section>
+        <div class="contact-layout">
+            <section class="contact-form-card">
+                <h2><i class="fa-regular fa-message" aria-hidden="true"></i> Send us a message</h2>
+                <p class="muted">Our team can follow up by email or WhatsApp using the details you include.</p>
+                <form id="contact-form" class="form-grid">
+                    <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" maxlength="120" autocomplete="name" required></div>
+                    <div class="field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+                    <div class="field"><label for="contact-phone">Phone or WhatsApp (optional)</label><input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+254…"></div>
+                    <div class="field"><label for="contact-topic">What is this about?</label><select id="contact-topic" name="topic" required><option value="general">General question</option><option value="listing">A rental listing</option><option value="landlord">Landlord account or property</option><option value="technical">Website help</option><option value="other">Something else</option></select></div>
+                    <div class="field field-wide"><label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="3000" required placeholder="Tell us how we can help."></textarea></div>
+                    <div class="contact-honeypot" aria-hidden="true"><label for="company-website">Leave this field empty</label><input id="company-website" name="company_website" tabindex="-1" autocomplete="off"></div>
+                    <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+                    <div class="field-wide"><button id="contact-submit" class="button" type="submit"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Send message</button></div>
+                </form>
+            </section>
+            <aside class="contact-direct-card">
+                <h2>Contact us directly</h2>
+                <a class="contact-direct-link" href="mailto:polycarpmarcus2@gmail.com"><span class="contact-direct-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span><span><strong>Email</strong><small>polycarpmarcus2@gmail.com</small></span></a>
+                <a class="contact-direct-link" href="https://wa.me/254768307708?text=Hello%20GusiiHub%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer"><span class="contact-direct-icon contact-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><strong>WhatsApp</strong><small>+254 768 307 708</small></span></a>
+                <p class="contact-private-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We use your contact details only to respond to your message.</p>
+            </aside>
+        </div>
+    </main>
+    <script type="module" src="js/pages/contact.js"></script>
+</body>
+</html>

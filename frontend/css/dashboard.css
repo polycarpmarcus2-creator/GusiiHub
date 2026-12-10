@@ -445,3 +445,10 @@
     gap: 8px;
     margin-top: 16px;
 }
+
+
+.admin-contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.admin-contact-card h2 { margin: 0; font-size: 18px; text-transform: capitalize; }
+.admin-contact-message { margin: 14px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-contact-update { display: grid; gap: 10px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--color-border); }
+.admin-contact-update textarea { resize: vertical; }

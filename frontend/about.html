@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About GusiiHub | Homes in Kisii</title>
+    <meta name="description" content="Learn how GusiiHub helps students and residents discover rental homes in Kisii, compare listing details, and connect with landlords.">
+    <link rel="canonical" href="https://gusiihub-frontend.vercel.app/about.html">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('gusiihub-theme') === 'dark' ? 'dark' : 'light'; }
+        catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+    <main class="page about-page">
+        <section class="about-hero">
+            <span class="hero-eyebrow">About GusiiHub</span>
+            <h1>Finding a home in Kisii should feel simpler.</h1>
+            <p>GusiiHub brings rental options, useful details and a clearer way to connect into one place for students and residents around Kisii.</p>
+            <a class="button about-cta" href="index.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Explore homes</a>
+        </section>
+
+        <section class="about-intro">
+            <div class="about-icon"><i class="fa-solid fa-house-chimney-window" aria-hidden="true"></i></div>
+            <div>
+                <p class="about-kicker">Our purpose</p>
+                <h2>A more confident way to look for a place</h2>
+                <p>Searching for housing around campus or across Kisii can mean chasing scattered posts and trying to compare incomplete information. GusiiHub is designed to make that search clearer: browse available listings, see their photos and rent, and narrow your options with filters or an AI-assisted search.</p>
+            </div>
+        </section>
+
+        <section class="about-cards" aria-label="How GusiiHub helps">
+            <article class="about-card">
+                <span><i class="fa-solid fa-magnifying-glass-location" aria-hidden="true"></i></span>
+                <h2>For people looking</h2>
+                <p>Explore rooms, bedsitters, apartments and other spaces. Compare location, rent, availability, photos and listed amenities before you make contact.</p>
+            </article>
+            <article class="about-card">
+                <span><i class="fa-solid fa-building-user" aria-hidden="true"></i></span>
+                <h2>For landlords</h2>
+                <p>Present your property and its different unit types in one place, then keep each listing’s rent, photos and availability up to date.</p>
+            </article>
+            <article class="about-card">
+                <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span>
+                <h2>Clarity and care</h2>
+                <p>We show the listing information available on the platform and make verification status clear. Always confirm the property, current availability and rental terms directly before paying.</p>
+            </article>
+        </section>
+
+        <section class="about-bottom">
+            <div>
+                <h2>Have a question or need help?</h2>
+                <p>Send our team a message and we’ll follow up using the contact details you provide.</p>
+            </div>
+            <a class="button" href="contact.html"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Contact GusiiHub</a>
+        </section>
+    </main>
+    <script type="module">
+        import { renderNavbar } from './js/components/navbar.js';
+        renderNavbar();
+    </script>
+</body>
+</html>
