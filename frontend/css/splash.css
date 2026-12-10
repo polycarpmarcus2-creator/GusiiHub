@@ -1,0 +1,126 @@
+#custom-splash {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1c1c1c;
+    z-index: 99999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+#custom-splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.splash-stage {
+    position: relative;
+    width: min(300px, 82vw);
+    height: min(300px, 82vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro-ring {
+    position: absolute;
+    width: min(240px, 68vw);
+    aspect-ratio: 1;
+    border: 24px solid #d9534f;
+    border-radius: 50%;
+    animation: ringCollapse 750ms cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+}
+
+.intro-dot {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #d9534f;
+    animation: dotPop 750ms ease-in forwards;
+}
+
+.logo-box {
+    opacity: 0;
+    text-align: center;
+    transform: scale(0.3);
+    animation: logoPop 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms forwards;
+}
+
+.roof-shape {
+    width: 80px;
+    height: 24px;
+    margin: 0 auto -6px;
+    border-top: 8px solid #fff;
+    border-left: 8px solid #fff;
+    transform: rotate(45deg);
+}
+
+.brand-name {
+    margin: 0;
+    color: #fff;
+    font: 800 24px/1.2 Arial, Helvetica, sans-serif;
+    letter-spacing: 2px;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: #d9534f;
+    opacity: 0;
+}
+
+.b1 { width: 18px; height: 18px; --tx: -115px; --ty: -45px; animation: splashBurst 900ms ease-out 720ms forwards; }
+.b2 { width: 10px; height: 10px; --tx: 55px; --ty: -85px; animation: splashBurst 900ms ease-out 750ms forwards; }
+.b3 { width: 16px; height: 16px; --tx: 105px; --ty: 85px; animation: splashBurst 900ms ease-out 780ms forwards; }
+.b4 { width: 8px; height: 8px; --tx: -125px; --ty: 45px; animation: splashBurst 900ms ease-out 800ms forwards; }
+.b5 { width: 8px; height: 8px; --tx: 135px; --ty: 25px; animation: splashBurst 900ms ease-out 760ms forwards; }
+
+.mini-icon {
+    position: absolute;
+    opacity: 0;
+    font-size: 16px;
+    filter: sepia(1) saturate(5) hue-rotate(-30deg);
+}
+
+.i1 { --tx: -65px; --ty: -15px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 780ms forwards; }
+.i2 { --tx: 50px; --ty: -35px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 820ms forwards; }
+.i3 { --tx: -45px; --ty: 45px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 850ms forwards; }
+.i4 { --tx: 55px; --ty: 40px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 880ms forwards; }
+
+@keyframes ringCollapse {
+    0% { transform: scale(1); opacity: 1; }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(0.05); opacity: 0; }
+}
+
+@keyframes dotPop {
+    0%, 70% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes splashBurst {
+    0% { opacity: 0; transform: translate(0, 0) scale(0); }
+    40% { opacity: 1; }
+    100% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+}
+
+@keyframes logoPop {
+    0% { opacity: 0; transform: scale(0.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 380px) {
+    .intro-ring { border-width: 18px; }
+    .brand-name { font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #custom-splash { transition: none; }
+    .intro-ring, .intro-dot, .logo-box, .bubble, .mini-icon { animation-duration: 1ms; animation-delay: 0ms; }
+}

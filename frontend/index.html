@@ -42,8 +42,29 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/splash.css">
 </head>
 <body>
+    <div id="custom-splash" role="status" aria-label="GusiiHub is loading">
+        <div class="splash-stage" aria-hidden="true">
+            <div class="intro-ring"></div>
+            <div class="intro-dot"></div>
+            <span class="bubble b1"></span>
+            <span class="bubble b2"></span>
+            <span class="bubble b3"></span>
+            <span class="bubble b4"></span>
+            <span class="bubble b5"></span>
+            <div class="mini-icon i1">🏠</div>
+            <div class="mini-icon i2">📱</div>
+            <div class="mini-icon i3">📍</div>
+            <div class="mini-icon i4">🔑</div>
+            <div class="logo-box">
+                <div class="roof-shape"></div>
+                <h1 class="brand-name">GUSIIHUB</h1>
+            </div>
+        </div>
+    </div>
+
     <header id="navbar-root"></header>
     <div id="pwa-offline-banner" class="pwa-offline-banner" role="status" aria-live="polite" hidden></div>
 
@@ -136,6 +157,7 @@
         <p>GusiiHub. Payments are always made in person, never through this site.</p>
     </footer>
 
+    <script src="js/components/custom-splash.js" defer></script>
     <script type="module" src="js/pages/home.js"></script>
 </body>
 </html>
