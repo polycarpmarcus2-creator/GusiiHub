@@ -1,6 +1,23 @@
 let navigationPending = false;
 let clickHandlerInstalled = false;
+let navigationTimer = null;
 const EXIT_DURATION_MS = 160;
+
+function resetNavigationState() {
+    if (navigationTimer !== null) {
+        window.clearTimeout(navigationTimer);
+        navigationTimer = null;
+    }
+    navigationPending = false;
+    document.documentElement.classList.remove('page-is-leaving');
+}
+
+// Browsers can restore a page from the back/forward cache with its JavaScript
+// state and DOM classes intact. Clear the exit lock so restored links work.
+window.addEventListener('pageshow', event => {
+    if (event.persisted) resetNavigationState();
+});
+window.addEventListener('popstate', resetNavigationState);
 
 export function navigateWithTransition(destination, { replace = false } = {}) {
     let target;
@@ -22,7 +39,8 @@ export function navigateWithTransition(destination, { replace = false } = {}) {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) document.documentElement.classList.add('page-is-leaving');
 
-    window.setTimeout(() => {
+    navigationTimer = window.setTimeout(() => {
+        navigationTimer = null;
         if (replace) window.location.replace(target.href);
         else window.location.assign(target.href);
     }, reduceMotion ? 0 : EXIT_DURATION_MS);
