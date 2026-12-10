@@ -40,6 +40,7 @@
     transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 .share-button:hover, .share-button:focus-visible { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+.share-button > i { color: var(--color-brand-gold); }
 .share-panel {
     position: absolute;
     top: calc(100% + 10px);
@@ -173,6 +174,7 @@ html.page-is-leaving body {
     background: rgba(255, 255, 255, 0.22);
     transform: translateY(-1px);
 }
+.theme-toggle > i { color: var(--color-brand-purple); }
 
 .theme-toggle:focus-visible {
     outline: 2px solid #ffffff;
@@ -332,14 +334,16 @@ html.page-is-leaving body {
 
 .menu-button .fa-solid {
     font-size: 14px;
+    color: var(--color-brand-gold);
 }
 
 .menu-icon {
     width: 18px;
     text-align: center;
-    color: var(--color-primary);
+    color: var(--color-brand-purple);
     opacity: 0.86;
 }
+.menu-link:nth-of-type(even) .menu-icon { color: var(--color-brand-gold); }
 
 .menu-link:hover {
     transform: translateX(4px);
@@ -382,8 +386,27 @@ html.page-is-leaving body {
 }
 
 @media (max-width: 600px) {
+    .navbar {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    .nav-actions {
+        flex: 0 0 auto;
+        gap: 6px;
+        margin-left: auto;
+    }
+    .nav-brand { gap: 1px; font-size: 20px; }
+    .brand-mark { width: 58px; height: 48px; }
+    .brand-mark-house { font-size: 48px; }
+    .brand-mark-label { top: 18px; font-size: 19px; }
+    .brand-hub { font-size: 20px; }
     .share-button { width: 40px; padding: 8px; }
     .share-button span { display: none; }
+    .theme-toggle { width: 40px; min-height: 40px; padding: 8px; }
+    .theme-toggle span { display: none; }
+    .menu-button { display: inline-flex; width: 42px; min-height: 40px; justify-content: center; padding: 8px; font-size: 0; }
+    .menu-button .fa-solid { font-size: 16px; }
 }
 
 .button {

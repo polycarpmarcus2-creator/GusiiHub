@@ -189,7 +189,7 @@
     width: 42px;
     height: 42px;
     place-items: center;
-    color: #b21f48;
+    color: var(--color-brand-purple);
     background: rgb(255 255 255 / 76%);
     border: 1px solid rgb(255 255 255 / 72%);
     border-radius: 50%;
@@ -202,10 +202,10 @@
 }
 
 .favourite-button:hover { transform: scale(1.08); background: rgb(255 255 255 / 94%); }
-.favourite-button.is-favourite { color: #d7194b; }
+.favourite-button.is-favourite { color: var(--color-brand-gold); }
 .favourite-button:disabled { cursor: wait; opacity: 0.65; }
 
-.is-favourite { color: #c51f4a; }
+.is-favourite { color: var(--color-brand-gold); }
 
 .listing-card:hover {
     transform: translateY(-3px);
@@ -266,7 +266,9 @@
 }
 
 .card-location { display: flex; align-items: flex-start; gap: 7px; }
-.card-location .fa-location-dot { margin-top: 3px; color: var(--color-primary); }
+.card-location .fa-location-dot { margin-top: 3px; color: var(--color-brand-purple); }
+.card-amenity:nth-child(odd) i { color: var(--color-brand-gold); }
+.card-amenity:nth-child(even) i { color: var(--color-brand-purple); }
 
 .badge {
     display: inline-flex;
@@ -733,7 +735,7 @@
     height: 48px;
     flex: 0 0 48px;
     place-items: center;
-    color: var(--color-primary);
+    color: var(--color-brand-gold);
     border-radius: 14px;
     background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
     font-size: 20px;
@@ -836,7 +838,7 @@
     height: 42px;
     flex: 0 0 42px;
     place-items: center;
-    color: #087f5b;
+    color: var(--color-brand-purple);
     background: color-mix(in srgb, #087f5b 12%, var(--color-surface));
     border-radius: 12px;
 }
@@ -876,11 +878,11 @@
 .about-intro h2 { margin: 2px 0 10px; font-size: clamp(23px, 3vw, 30px); }
 .about-intro p { color: var(--color-muted); }
 .about-intro p:last-child { margin-bottom: 0; color: var(--color-text); }
-.about-icon { display: grid; width: 54px; height: 54px; place-items: center; color: #087f5b; background: color-mix(in srgb, #087f5b 12%, var(--color-surface)); border-radius: 16px; font-size: 23px; }
+.about-icon { display: grid; width: 54px; height: 54px; place-items: center; color: var(--color-brand-gold); background: color-mix(in srgb, #087f5b 12%, var(--color-surface)); border-radius: 16px; font-size: 23px; }
 .about-kicker { margin: 0 0 5px; color: #087f5b; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .about-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 26px; }
 .about-card { padding: 22px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; box-shadow: 0 4px 18px rgb(0 0 0 / 5%); }
-.about-card > span { display: grid; width: 44px; height: 44px; place-items: center; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); border-radius: 13px; font-size: 19px; }
+.about-card > span { display: grid; width: 44px; height: 44px; place-items: center; color: var(--color-brand-purple); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); border-radius: 13px; font-size: 19px; }
 .about-card h2 { margin: 16px 0 7px; font-size: 19px; }
 .about-card p { margin: 0; color: var(--color-muted); }
 .about-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px; margin: 0 0 24px; background: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface)); border: 1px solid var(--color-border); border-radius: 16px; }
@@ -900,7 +902,7 @@
 .contact-direct-link:hover strong { color: var(--color-primary); }
 .contact-direct-link span:last-child { display: grid; gap: 2px; min-width: 0; }
 .contact-direct-link small { color: var(--color-muted); overflow-wrap: anywhere; }
-.contact-direct-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); border-radius: 12px; font-size: 18px; }
+.contact-direct-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; color: var(--color-brand-purple); background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); border-radius: 12px; font-size: 18px; }
 .contact-direct-icon.contact-whatsapp { color: #087f5b; background: color-mix(in srgb, #087f5b 12%, var(--color-surface)); }
 .contact-private-note { display: flex; gap: 8px; margin: 18px 0 0; color: var(--color-muted); font-size: 13px; }
 .contact-private-note i { margin-top: 3px; }
@@ -974,6 +976,7 @@
 .marketplace-card-price { color: var(--color-accent, #087f5b); font-size: 17px; white-space: nowrap; }
 .marketplace-card-title { margin: 0; font-size: 18px; line-height: 1.3; }
 .marketplace-location { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--color-muted); font-size: 13px; }
+.marketplace-location .fa-location-dot { color: var(--color-brand-purple); }
 .marketplace-description { display: -webkit-box; margin: 0; overflow: hidden; color: var(--color-text); font-size: 13px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .marketplace-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--color-border, #dce5eb); }
 .marketplace-seller { overflow: hidden; color: var(--color-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
