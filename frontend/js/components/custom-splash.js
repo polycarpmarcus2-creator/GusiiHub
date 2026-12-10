@@ -21,9 +21,24 @@
         return;
     }
 
-    window.setTimeout(() => {
+    let closed = false;
+    const closeSplash = () => {
+        if (closed) return;
+        closed = true;
         splash.classList.add("hide");
         splash.setAttribute("aria-hidden", "true");
-        window.setTimeout(removeSplash, 500);
-    }, 2400);
+        window.setTimeout(removeSplash, 600);
+    };
+
+    const animations = typeof splash.getAnimations === "function"
+        ? splash.getAnimations({ subtree: true })
+        : [];
+    if (animations.length) {
+        Promise.allSettled(animations.map(animation => animation.finished))
+            .then(() => window.setTimeout(closeSplash, 500));
+    } else {
+        window.setTimeout(closeSplash, 2800);
+    }
+    // If a browser cancels an animation or background work stalls, still dismiss the splash.
+    window.setTimeout(closeSplash, 4500);
 })();

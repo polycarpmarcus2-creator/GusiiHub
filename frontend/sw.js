@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'gusiihub-shell-v5';
+const SHELL_CACHE = 'gusiihub-shell-v7';
 const DATA_CACHE = 'gusiihub-public-listings-v1';
 const ASSET_CACHE = 'gusiihub-assets-v3';
 const API_ORIGIN = 'https://gusiihub-backend.onrender.com';
@@ -12,7 +12,8 @@ const APP_SHELL = [
     '/js/components/navbar.js', '/js/components/custom-splash.js', '/js/components/listingCard.js', '/js/components/toast.js', '/js/components/dialog.js',
     '/js/utils/dom.js', '/js/utils/format.js', '/js/utils/navigation.js',
     '/js/utils/storage.js', '/js/utils/skeleton.js',
-    '/assets/icons/gusiihub-192.png', '/assets/icons/gusiihub-512.png'
+    '/assets/icons/gusiihub-192.png', '/assets/icons/gusiihub-512.png',
+    '/assets/images/image%201.jpeg'
 ];
 
 self.addEventListener('install', event => {

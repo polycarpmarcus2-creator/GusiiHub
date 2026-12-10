@@ -13,11 +13,11 @@ body.splash-complete { animation: none; }
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #1c1c1c;
+    background: #0d1830;
     z-index: 99999;
     opacity: 1;
     visibility: visible;
-    transition: opacity 500ms ease, visibility 500ms ease;
+    transition: opacity 600ms ease, visibility 600ms ease;
 }
 
 #custom-splash.hide {
@@ -40,9 +40,9 @@ body.splash-complete { animation: none; }
     width: min(240px, 68vw);
     aspect-ratio: 1;
     border: 24px solid transparent;
-    background: linear-gradient(#1c1c1c, #1c1c1c) padding-box, linear-gradient(135deg, #ffd166, #9b5de5) border-box;
+    background: linear-gradient(#0d1830, #0d1830) padding-box, linear-gradient(135deg, #ffd166, #9b5de5) border-box;
     border-radius: 50%;
-    animation: ringCollapse 750ms cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+    animation: ringCollapse 950ms cubic-bezier(0.22, 0.8, 0.24, 1) forwards;
 }
 
 .intro-dot {
@@ -51,14 +51,14 @@ body.splash-complete { animation: none; }
     height: 30px;
     border-radius: 50%;
     background: #ffd166;
-    animation: dotPop 750ms ease-in forwards;
+    animation: dotPop 950ms ease-out forwards;
 }
 
 .logo-box {
     opacity: 0;
     text-align: center;
     transform: scale(0.3);
-    animation: logoPop 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms forwards;
+    animation: logoPop 850ms cubic-bezier(0.2, 0.8, 0.2, 1) 850ms forwards;
 }
 
 .roof-shape {
@@ -87,11 +87,11 @@ body.splash-complete { animation: none; }
 .b2, .b4 { background: #9b5de5; }
 .b3, .b5 { background: #d8b4ff; }
 
-.b1 { width: 18px; height: 18px; --tx: -115px; --ty: -45px; animation: splashBurst 900ms ease-out 720ms forwards; }
-.b2 { width: 10px; height: 10px; --tx: 55px; --ty: -85px; animation: splashBurst 900ms ease-out 750ms forwards; }
-.b3 { width: 16px; height: 16px; --tx: 105px; --ty: 85px; animation: splashBurst 900ms ease-out 780ms forwards; }
-.b4 { width: 8px; height: 8px; --tx: -125px; --ty: 45px; animation: splashBurst 900ms ease-out 800ms forwards; }
-.b5 { width: 8px; height: 8px; --tx: 135px; --ty: 25px; animation: splashBurst 900ms ease-out 760ms forwards; }
+.b1 { width: 18px; height: 18px; --tx: -115px; --ty: -45px; animation: splashBurst 1000ms ease-out 900ms forwards; }
+.b2 { width: 10px; height: 10px; --tx: 55px; --ty: -85px; animation: splashBurst 1000ms ease-out 925ms forwards; }
+.b3 { width: 16px; height: 16px; --tx: 105px; --ty: 85px; animation: splashBurst 1000ms ease-out 950ms forwards; }
+.b4 { width: 8px; height: 8px; --tx: -125px; --ty: 45px; animation: splashBurst 1000ms ease-out 975ms forwards; }
+.b5 { width: 8px; height: 8px; --tx: 135px; --ty: 25px; animation: splashBurst 1000ms ease-out 940ms forwards; }
 
 .mini-icon {
     position: absolute;
@@ -100,10 +100,10 @@ body.splash-complete { animation: none; }
     filter: drop-shadow(0 2px 8px rgba(155, 93, 229, 0.75));
 }
 
-.i1 { --tx: -65px; --ty: -15px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 780ms forwards; }
-.i2 { --tx: 50px; --ty: -35px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 820ms forwards; }
-.i3 { --tx: -45px; --ty: 45px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 850ms forwards; }
-.i4 { --tx: 55px; --ty: 40px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 880ms forwards; }
+.i1 { --tx: -65px; --ty: -15px; animation: splashBurst 950ms cubic-bezier(0.2, 0.8, 0.2, 1) 900ms forwards; }
+.i2 { --tx: 50px; --ty: -35px; animation: splashBurst 950ms cubic-bezier(0.2, 0.8, 0.2, 1) 930ms forwards; }
+.i3 { --tx: -45px; --ty: 45px; animation: splashBurst 950ms cubic-bezier(0.2, 0.8, 0.2, 1) 960ms forwards; }
+.i4 { --tx: 55px; --ty: 40px; animation: splashBurst 950ms cubic-bezier(0.2, 0.8, 0.2, 1) 990ms forwards; }
 
 @keyframes ringCollapse {
     0% { transform: scale(1); opacity: 1; }
