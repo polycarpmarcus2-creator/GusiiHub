@@ -290,11 +290,11 @@ function drawNavbar(root, user) {
             className: 'nav-brand',
             attrs: { href: 'index.html', 'aria-label': 'GusiiHub home' }
         }, [
-            el('span', { className: 'brand-mark' }, [
-                el('i', { className: 'fa-solid fa-house brand-mark-house', attrs: { 'aria-hidden': 'true' } }),
-                el('span', { className: 'brand-mark-label', text: 'Gusii' })
-            ]),
-            el('span', { className: 'brand-hub', text: 'Hub' })
+            el('img', { className: 'nav-brand-logo', attrs: { src: '/assets/icons/gusiihub-192.png', alt: '' } }),
+            el('span', { className: 'nav-brand-name' }, [
+                el('span', { className: 'brand-gusii', text: 'Gusii' }),
+                el('span', { className: 'brand-hub', text: 'Hub' })
+            ])
         ]),
         el('div', { className: 'nav-actions' }, [createShareControl(), createThemeToggle(), menuWrapper])
     ]);
