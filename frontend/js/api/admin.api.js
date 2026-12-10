@@ -69,3 +69,7 @@ export function fetchMarketplaceReviewItems(query) {
 export function reviewMarketplaceItem(id, body) {
     return apiRequest(`/admin/marketplace-items/${id}`, { method: 'PATCH', body });
 }
+
+export function deleteMarketplaceItem(id) {
+    return apiRequest(`/admin/marketplace-items/${id}`, { method: 'DELETE' });
+}

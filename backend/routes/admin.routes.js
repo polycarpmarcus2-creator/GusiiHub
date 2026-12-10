@@ -7,7 +7,7 @@ import {
 import { createAd, editAd, removeAd ,listAllAds} from '../controllers/ads.controllers.js';
 import { authenticate } from '../middleware/authenticate.js';
 import { listContactMessages, changeContactMessage } from '../controllers/contact.controllers.js';
-import { getAdminMarketplaceItems, moderateMarketplaceItem } from '../controllers/marketplace.controllers.js';
+import { getAdminMarketplaceItems, moderateMarketplaceItem, removeAdminMarketplaceItem } from '../controllers/marketplace.controllers.js';
 import { requireRole } from '../middleware/requireRole.js';
 
 const router = Router();
@@ -23,6 +23,7 @@ router.get('/contact-messages', listContactMessages);
 router.patch('/contact-messages/:id', changeContactMessage);
 router.get('/marketplace-items', getAdminMarketplaceItems);
 router.patch('/marketplace-items/:id', moderateMarketplaceItem);
+router.delete('/marketplace-items/:id', removeAdminMarketplaceItem);
 router.patch('/reports/:id', resolveReport);
 
 router.get('/users', listUsers);

@@ -1,4 +1,4 @@
-import { createMarketplaceItem, listMarketplaceItems, updateMarketplaceStatus } from '../models/marketplace.model.js';
+import { createMarketplaceItem, deleteMarketplaceItem, listMarketplaceItems, updateMarketplaceAvailability, updateMarketplaceStatus } from '../models/marketplace.model.js';
 import { isStorageConfigured, uploadImageBuffer, deleteImage } from '../services/cloudinary.services.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { cleanText, toNonNegativeNumber, toPositiveInteger } from '../utils/parse.js';
@@ -19,6 +19,35 @@ export const getMarketplaceItems = asyncHandler(async (req, res) => {
 
 export const getMyMarketplaceItems = asyncHandler(async (req, res) => {
     res.json(await listMarketplaceItems({ status: null, sellerId: req.user.id, limit: 100, includePrivate: true }));
+});
+
+export const changeMyMarketplaceAvailability = asyncHandler(async (req, res) => {
+    const id = toPositiveInteger(req.params.id);
+    const { availability_status: availabilityStatus } = req.body || {};
+    if (!id) return res.status(400).json({ error: 'Item id must be a positive whole number.' });
+    if (!['available', 'sold'].includes(availabilityStatus)) return res.status(400).json({ error: 'Status must be available or sold.' });
+    const item = await updateMarketplaceAvailability(id, req.user.id, availabilityStatus);
+    if (!item) return res.status(404).json({ error: 'Marketplace item not found.' });
+    res.json({ item });
+});
+
+async function removeItem(id, sellerId, res) {
+    const storageIds = await deleteMarketplaceItem(id, sellerId);
+    if (!storageIds) return res.status(404).json({ error: 'Marketplace item not found.' });
+    await Promise.allSettled(storageIds.map(storageId => deleteImage(storageId)));
+    return res.status(204).send();
+}
+
+export const removeMyMarketplaceItem = asyncHandler(async (req, res) => {
+    const id = toPositiveInteger(req.params.id);
+    if (!id) return res.status(400).json({ error: 'Item id must be a positive whole number.' });
+    await removeItem(id, req.user.id, res);
+});
+
+export const removeAdminMarketplaceItem = asyncHandler(async (req, res) => {
+    const id = toPositiveInteger(req.params.id);
+    if (!id) return res.status(400).json({ error: 'Item id must be a positive whole number.' });
+    await removeItem(id, null, res);
 });
 
 export const submitMarketplaceItem = asyncHandler(async (req, res) => {

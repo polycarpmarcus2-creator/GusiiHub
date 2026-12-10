@@ -1,4 +1,4 @@
-import { fetchMarketplaceReviewItems, reviewMarketplaceItem } from '../api/admin.api.js';
+import { deleteMarketplaceItem, fetchMarketplaceReviewItems, reviewMarketplaceItem } from '../api/admin.api.js';
 import { renderNavbar } from '../components/navbar.js';
 import { renderAdminNav } from '../components/adminNav.js';
 import { showToast } from '../components/toast.js';
@@ -29,6 +29,17 @@ function card(item) {
         });
         actions.append(button);
     }
+    const deleteButton = el('button', { className: 'button button-danger', attrs: { type: 'button' } }, [el('i', { className: 'fa-solid fa-trash', attrs: { 'aria-hidden': 'true' } }), ' Remove item']);
+    deleteButton.addEventListener('click', async () => {
+        if (!window.confirm(`Permanently remove “${item.item_name}” and its photos?`)) return;
+        deleteButton.disabled = true;
+        try {
+            await deleteMarketplaceItem(item.id);
+            showToast('Marketplace item removed', 'success');
+            await load();
+        } catch (error) { showToast(error.message, 'error'); deleteButton.disabled = false; }
+    });
+    actions.append(deleteButton);
     const phone = (item.contact_phone || '').replace(/\D/g, '');
     const contact = phone ? el('a', { className: 'contact-link', text: item.contact_phone, attrs: { href: `tel:${item.contact_phone}` } }) : el('span', { text: 'No contact phone' });
     const photoPanel = el('div', { className: 'marketplace-review-photos' }, (item.photos || []).map((photo, index) => el('img', { attrs: { src: photo.url, alt: `${item.item_name}, photo ${index + 1}`, loading: 'lazy' } })));
@@ -37,6 +48,7 @@ function card(item) {
         el('div', { className: 'marketplace-review-content' }, [
             el('div', { className: 'marketplace-card-title-row' }, [el('span', { className: 'marketplace-category', text: item.category }), el('strong', { className: 'marketplace-card-price', text: formatMoney(item.price) })]),
             el('h2', { className: 'marketplace-card-title', text: item.item_name }),
+            el('p', { className: 'marketplace-item-availability', text: `Seller status: ${item.availability_status || 'available'}` }),
             el('p', { className: 'marketplace-location', text: item.location }),
             el('p', { className: 'marketplace-description', text: item.description }),
             el('p', { className: 'card-meta', text: `Seller: ${item.seller_name} · ` }, [contact]),

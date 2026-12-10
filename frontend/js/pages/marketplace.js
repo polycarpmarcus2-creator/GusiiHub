@@ -44,7 +44,11 @@ function itemCard(item) {
 
 function buildCard(item, media) {
     const phone = whatsappNumber(item.contact_phone || '');
-    const contact = phone
+    const isSold = item.availability_status === 'sold';
+    if (isSold) media.append(el('span', { className: 'marketplace-availability-badge availability-sold', text: 'Sold' }));
+    const contact = isSold
+        ? el('span', { className: 'button button-secondary marketplace-contact-button marketplace-sold-contact', text: 'Sold' })
+        : phone
         ? el('a', { className: 'button marketplace-contact-button', text: 'Contact seller', attrs: { href: `https://wa.me/${phone}?text=${encodeURIComponent(`Hello, I saw your ${item.item_name} on GusiiHub Marketplace.`)}`, target: '_blank', rel: 'noopener noreferrer' } }, [el('i', { className: 'fa-brands fa-whatsapp', attrs: { 'aria-hidden': 'true' } })])
         : el('a', { className: 'button marketplace-contact-button', text: 'Call seller', attrs: { href: `tel:${item.contact_phone}` } });
     return el('article', { className: 'marketplace-card' }, [
