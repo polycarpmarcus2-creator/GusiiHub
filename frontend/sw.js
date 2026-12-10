@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'gusiihub-shell-v2';
+const SHELL_CACHE = 'gusiihub-shell-v3';
 const DATA_CACHE = 'gusiihub-public-listings-v1';
-const ASSET_CACHE = 'gusiihub-assets-v2';
+const ASSET_CACHE = 'gusiihub-assets-v3';
 const API_ORIGIN = 'https://gusiihub-backend.onrender.com';
 const LAST_LISTINGS_KEY = `${API_ORIGIN}/api/listings?__gusiihub_offline_last=1`;
 
@@ -9,7 +9,7 @@ const APP_SHELL = [
     '/css/base.css', '/css/layout.css', '/css/components.css',
     '/js/pages/home.js', '/js/pwa.js', '/js/config.js',
     '/js/api/client.js', '/js/api/auth.api.js', '/js/api/listings.api.js',
-    '/js/components/navbar.js', '/js/components/listingCard.js', '/js/components/toast.js',
+    '/js/components/navbar.js', '/js/components/listingCard.js', '/js/components/toast.js', '/js/components/dialog.js',
     '/js/utils/dom.js', '/js/utils/format.js', '/js/utils/navigation.js',
     '/js/utils/storage.js', '/js/utils/skeleton.js',
     '/assets/icons/gusiihub-192.png', '/assets/icons/gusiihub-512.png'

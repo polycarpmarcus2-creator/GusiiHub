@@ -2,6 +2,7 @@ import { deleteMarketplaceItem, fetchMarketplaceReviewItems, reviewMarketplaceIt
 import { renderNavbar } from '../components/navbar.js';
 import { renderAdminNav } from '../components/adminNav.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/dialog.js';
 import { el, clear } from '../utils/dom.js';
 import { formatMoney } from '../utils/format.js';
 import { requireRole } from '../utils/guard.js';
@@ -31,7 +32,7 @@ function card(item) {
     }
     const deleteButton = el('button', { className: 'button button-danger', attrs: { type: 'button' } }, [el('i', { className: 'fa-solid fa-trash', attrs: { 'aria-hidden': 'true' } }), ' Remove item']);
     deleteButton.addEventListener('click', async () => {
-        if (!window.confirm(`Permanently remove “${item.item_name}” and its photos?`)) return;
+        if (!await showConfirmDialog({ title: 'Remove marketplace item?', message: `Permanently remove “${item.item_name}” and its photos? This cannot be undone.`, confirmText: 'Remove item', danger: true })) return;
         deleteButton.disabled = true;
         try {
             await deleteMarketplaceItem(item.id);

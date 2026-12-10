@@ -1,6 +1,7 @@
 import { fetchAllAds, createAd, updateAd, deleteAd } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/dialog.js';
 import { el, clear } from '../utils/dom.js';
 import { showSkeleton } from '../utils/skeleton.js';
 
@@ -52,9 +53,9 @@ function createAdRow(ad) {
                 text: 'Delete',
                 attrs: { type: 'button' },
                 on: {
-                    click: () => {
-                        if (window.confirm(`Delete the ad for ${ad.business_name}?`)) {
-                            runAction(() => deleteAd(ad.id), 'Ad deleted');
+                    click: async () => {
+                        if (await showConfirmDialog({ title: 'Delete this ad?', message: `Delete the ad for ${ad.business_name}? This cannot be undone.`, confirmText: 'Delete ad', danger: true })) {
+                            await runAction(() => deleteAd(ad.id), 'Ad deleted');
                         }
                     }
                 }

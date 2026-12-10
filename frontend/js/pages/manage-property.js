@@ -5,6 +5,7 @@ import {
 import { renderNavbar } from '../components/navbar.js';
 import { createVerificationChip } from '../components/verificationChip.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/dialog.js';
 import { requireRole } from '../utils/guard.js';
 import { el, clear } from '../utils/dom.js';
 import { formatMoney } from '../utils/format.js';
@@ -84,8 +85,8 @@ function changeRent(listing) {
     input.focus();
 }
 
-function removeThisListing(listing) {
-    if (!window.confirm(`Delete "${listing.title}"? This cannot be undone.`)) {
+async function removeThisListing(listing) {
+    if (!await showConfirmDialog({ title: 'Delete this listing?', message: `Delete “${listing.title}”? This cannot be undone.`, confirmText: 'Delete listing', danger: true })) {
         return;
     }
 
@@ -168,7 +169,7 @@ function createSharedPhotoManager(propertyId, photos, title, description, listin
                 attrs: { type: 'button' },
                 on: {
                     click: async () => {
-                        if (!window.confirm('Remove this shared photo? It will disappear from every unit using this gallery.')) {
+                        if (!await showConfirmDialog({ title: 'Remove shared photo?', message: 'It will disappear from every unit using this gallery.', confirmText: 'Remove photo', danger: true })) {
                             return;
                         }
 
@@ -326,9 +327,7 @@ async function loadListings() {
     }
 }
 async function removeThisProperty(property) {
-    const message = `Delete "${property.name}" and all its listings? This cannot be undone.`;
-
-    if (!window.confirm(message)) {
+    if (!await showConfirmDialog({ title: 'Delete this property?', message: `Delete “${property.name}” and all its listings? This cannot be undone.`, confirmText: 'Delete property', danger: true })) {
         return;
     }
 

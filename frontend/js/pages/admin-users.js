@@ -2,6 +2,7 @@ import { fetchUsers, changeUserRole } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
 import { renderPager } from '../components/pager.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/dialog.js';
 import { getUser } from '../utils/storage.js';
 import { el, clear } from '../utils/dom.js';
 import { showSkeleton } from '../utils/skeleton.js';
@@ -18,7 +19,7 @@ const pagerRoot = document.getElementById('user-pager');
 let currentPage = 1;
 
 async function updateRole(user, newRole, select) {
-    if (!window.confirm(`Change ${user.full_name} to ${newRole}?`)) {
+    if (!await showConfirmDialog({ title: 'Change account role?', message: `Change ${user.full_name} to ${newRole}?`, confirmText: 'Change role' })) {
         select.value = user.role;
         return;
     }

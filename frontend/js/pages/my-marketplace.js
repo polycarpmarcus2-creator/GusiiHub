@@ -1,6 +1,7 @@
 import { deleteMyMarketplaceItem, fetchMyMarketplaceItems, setMyMarketplaceAvailability } from '../api/marketplace.api.js';
 import { renderNavbar } from '../components/navbar.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog } from '../components/dialog.js';
 import { el, clear } from '../utils/dom.js';
 import { formatMoney } from '../utils/format.js';
 import { requireRole } from '../utils/guard.js';
@@ -36,7 +37,7 @@ function itemCard(item) {
         className: 'button button-danger',
         attrs: { type: 'button' },
         on: { click: async () => {
-            if (!window.confirm(`Remove “${item.item_name}” from the marketplace? This cannot be undone.`)) return;
+            if (!await showConfirmDialog({ title: 'Remove your item?', message: `Remove “${item.item_name}” from the marketplace? This cannot be undone.`, confirmText: 'Remove item', danger: true })) return;
             deleteButton.disabled = true;
             try {
                 await deleteMyMarketplaceItem(item.id);

@@ -1,6 +1,7 @@
 import { fetchPendingProperties, recordVisit, decideVerification } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
 import { showToast } from '../components/toast.js';
+import { showConfirmDialog, showPromptDialog } from '../components/dialog.js';
 import { el, clear } from '../utils/dom.js';
 import { showSkeleton } from '../utils/skeleton.js';
 
@@ -67,14 +68,14 @@ async function decide(property, decision) {
     let reason;
 
     if (decision === 'reject') {
-        const answer = window.prompt('Reason for rejecting (the owner will see it):', '');
+        const answer = await showPromptDialog({ title: 'Reject this property?', message: 'Add a reason for the rejection. The owner will see this note.', confirmText: 'Reject property', danger: true, multiline: true, placeholder: 'Reason for rejection' });
 
         if (answer === null) {
             return;
         }
 
         reason = answer.trim() || undefined;
-    } else if (!window.confirm(`Approve "${property.name}"? Its listings will go live.`)) {
+    } else if (!await showConfirmDialog({ title: 'Approve this property?', message: `Approve “${property.name}”? Its listings will go live.`, confirmText: 'Approve property' })) {
         return;
     }
 

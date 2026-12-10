@@ -2,6 +2,7 @@ import { fetchReports, resolveReport } from '../api/admin.api.js';
 import { startAdminPage } from '../utils/adminPage.js';
 import { renderPager } from '../components/pager.js';
 import { showToast } from '../components/toast.js';
+import { showPromptDialog } from '../components/dialog.js';
 import { el, clear } from '../utils/dom.js';
 import { showSkeleton } from '../utils/skeleton.js';
 
@@ -20,7 +21,7 @@ const CHIP_CLASSES = {
 };
 
 async function closeReport(report, status) {
-    const answer = window.prompt('Note about what you decided (optional):', '');
+    const answer = await showPromptDialog({ title: status === 'resolved' ? 'Resolve this report?' : 'Dismiss this report?', message: 'Add an optional note for the report record.', confirmText: status === 'resolved' ? 'Resolve report' : 'Dismiss report', multiline: true, placeholder: 'Optional note' });
 
     if (answer === null) {
         return;

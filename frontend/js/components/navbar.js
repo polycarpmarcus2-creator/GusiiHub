@@ -3,6 +3,7 @@ import { installNavigationTransitions, navigateWithTransition } from '../utils/n
 import { getToken, getUser, setUser, clearSession } from '../utils/storage.js';
 import { fetchMe } from '../api/auth.api.js';
 import { registerPWA } from '../pwa.js';
+import { showPromptDialog } from './dialog.js';
 
 let menuButton = null;
 let menuPanel = null;
@@ -83,14 +84,14 @@ function createShareControl() {
     copyButton.addEventListener('click', async () => {
         try {
             if (!navigator.clipboard?.writeText) {
-                window.prompt('Copy the GusiiHub link:', shareUrl);
+                await showPromptDialog({ title: 'Copy GusiiHub link', message: 'The link is selected. Copy it, then paste it into a message.', defaultValue: shareUrl, confirmText: 'Done', cancelText: 'Close', selectValue: true });
                 return;
             }
             await navigator.clipboard.writeText(shareUrl);
             copyButton.lastChild.textContent = 'Link copied';
             window.setTimeout(() => { copyButton.lastChild.textContent = 'Copy app link'; }, 1800);
         } catch {
-            window.prompt('Copy the GusiiHub link:', shareUrl);
+            await showPromptDialog({ title: 'Copy GusiiHub link', message: 'The link is selected. Copy it, then paste it into a message.', defaultValue: shareUrl, confirmText: 'Done', cancelText: 'Close', selectValue: true });
         }
     });
     sharePanel.append(copyButton);
