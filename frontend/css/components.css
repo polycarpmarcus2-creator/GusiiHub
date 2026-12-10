@@ -958,7 +958,7 @@
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 .marketplace-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(18 45 67 / 12%); }
-.marketplace-card-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-soft, #edf2f5); }
+.marketplace-card-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--color-soft, #edf2f5); }
 .marketplace-card-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .marketplace-image-empty { display: grid; place-items: center; color: var(--color-muted); }
 .marketplace-photo-count, .marketplace-review-badge {
@@ -968,14 +968,14 @@
 .marketplace-photo-switcher { position: absolute; left: 50%; bottom: 10px; display: flex; gap: 6px; transform: translateX(-50%); }
 .marketplace-photo-dot { width: 9px; height: 9px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: rgb(255 255 255 / 58%); cursor: pointer; }
 .marketplace-photo-dot.is-active { background: #fff; box-shadow: 0 0 0 2px rgb(16 35 48 / 50%); }
-.marketplace-card-body { display: grid; gap: 9px; padding: 16px; }
+.marketplace-card-body { display: grid; gap: 6px; padding: 12px; }
 .marketplace-card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .marketplace-category { color: var(--color-muted); font-size: 12px; font-weight: 700; text-transform: capitalize; }
 .marketplace-card-price { color: var(--color-accent, #087f5b); font-size: 17px; white-space: nowrap; }
 .marketplace-card-title { margin: 0; font-size: 18px; line-height: 1.3; }
 .marketplace-location { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--color-muted); font-size: 13px; }
-.marketplace-description { display: -webkit-box; min-height: 3.9em; margin: 0; overflow: hidden; color: var(--color-text); font-size: 14px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-.marketplace-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--color-border, #dce5eb); }
+.marketplace-description { display: -webkit-box; margin: 0; overflow: hidden; color: var(--color-text); font-size: 13px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.marketplace-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid var(--color-border, #dce5eb); }
 .marketplace-seller { overflow: hidden; color: var(--color-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .marketplace-contact-button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; text-decoration: none; }
 .marketplace-sell-page { max-width: 720px; }
@@ -1009,11 +1009,12 @@
     .marketplace-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 13px; }
     .marketplace-filter .field:first-child { grid-column: 1 / -1; }
     .marketplace-filter > .button { grid-column: 1 / -1; width: 100%; }
-    .marketplace-card-body { gap: 7px; padding: 11px; }
-    .marketplace-card-title { font-size: 15px; }
-    .marketplace-card-price { font-size: 14px; }
-    .marketplace-card-footer { align-items: flex-start; flex-direction: column; }
-    .marketplace-contact-button { width: 100%; justify-content: center; }
+    .marketplace-card-body { gap: 5px; padding: 9px; }
+    .marketplace-card-title { font-size: 14px; }
+    .marketplace-card-price { font-size: 13px; }
+    .marketplace-card-footer { align-items: center; flex-direction: row; gap: 5px; }
+    .marketplace-contact-button { min-height: 34px; padding: 6px 8px; font-size: 12px; }
+    .marketplace-seller { max-width: 48%; }
     .marketplace-sell-form .form-grid { grid-template-columns: 1fr; }
     .marketplace-review-card { grid-template-columns: 1fr; }
     .marketplace-review-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
