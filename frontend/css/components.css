@@ -189,9 +189,9 @@
     width: 42px;
     height: 42px;
     place-items: center;
-    color: var(--color-brand-purple);
-    background: rgb(255 255 255 / 76%);
-    border: 1px solid rgb(255 255 255 / 72%);
+    color: #ffffff;
+    background: rgb(0 0 0 / 45%);
+    border: 1px solid rgb(255 255 255 / 30%);
     border-radius: 50%;
     box-shadow: 0 3px 12px rgb(0 0 0 / 22%);
     backdrop-filter: blur(6px);
@@ -201,7 +201,7 @@
     transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
-.favourite-button:hover { transform: scale(1.08); background: rgb(255 255 255 / 94%); }
+.favourite-button:hover { transform: scale(1.08); background: rgb(0 0 0 / 65%); }
 .favourite-button.is-favourite { color: var(--color-brand-gold); }
 .favourite-button:disabled { cursor: wait; opacity: 0.65; }
 
@@ -247,8 +247,14 @@
 
 .card-title {
     margin: 5px 0 5px;
+    min-height: 2.7em;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     font-size: 17px;
     line-height: 1.35;
+    line-clamp: 2;
 }
 
 .card-price {
@@ -295,7 +301,8 @@
 .card-amenities {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: flex-start;
+    gap: 4px;
     margin-top: 11px;
 }
 
@@ -303,12 +310,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 8px;
+    padding: 4px 6px;
     color: var(--color-muted);
     background: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface));
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1;
 }
 
