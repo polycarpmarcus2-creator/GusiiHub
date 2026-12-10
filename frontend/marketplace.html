@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GusiiHub Marketplace | Buy and sell around Kisii</title>
+    <meta name="description" content="Browse items for sale around Kisii on GusiiHub Marketplace. Contact sellers directly and find useful things nearby.">
+    <link rel="canonical" href="https://gusiihub-frontend.vercel.app/marketplace.html">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('gusiihub-theme') === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+    <main class="page marketplace-page">
+        <section class="marketplace-hero">
+            <div><span class="about-kicker">Buy and sell around Kisii</span><h1 class="page-title">GusiiHub Marketplace</h1><p class="muted">Discover useful items listed by people in your community. Rental homes stay in the rentals section.</p></div>
+            <a class="button marketplace-sell-cta" href="marketplace-sell.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Sell an item</a>
+        </section>
+        <form id="marketplace-filter" class="marketplace-filter">
+            <div class="field"><label for="marketplace-search">Search items</label><input id="marketplace-search" type="search" maxlength="100" placeholder="Try a desk, phone, books…"></div>
+            <div class="field"><label for="marketplace-category">Category</label><select id="marketplace-category"><option value="">All categories</option><option value="electronics">Electronics</option><option value="furniture">Furniture</option><option value="clothing">Clothing</option><option value="books">Books</option><option value="appliances">Appliances</option><option value="beauty">Beauty</option><option value="other">Other</option></select></div>
+            <button class="button" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+        </form>
+        <div id="marketplace-status" class="marketplace-status" role="status" aria-live="polite"></div>
+        <section id="marketplace-grid" class="marketplace-grid" aria-label="Items for sale"></section>
+    </main>
+    <script type="module" src="js/pages/marketplace.js"></script>
+</body>
+</html>

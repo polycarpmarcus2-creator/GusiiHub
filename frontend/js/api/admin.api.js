@@ -61,3 +61,11 @@ export function fetchContactMessages(query) {
 export function updateContactMessage(id, body) {
     return apiRequest(`/admin/contact-messages/${id}`, { method: 'PATCH', body });
 }
+
+export function fetchMarketplaceReviewItems(query) {
+    return apiRequest('/admin/marketplace-items', { query });
+}
+
+export function reviewMarketplaceItem(id, body) {
+    return apiRequest(`/admin/marketplace-items/${id}`, { method: 'PATCH', body });
+}

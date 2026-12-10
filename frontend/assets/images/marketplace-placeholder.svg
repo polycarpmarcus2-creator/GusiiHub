@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Marketplace item placeholder">
+  <rect width="800" height="600" fill="#eaf0f2"/>
+  <path d="M306 376h188l-16-116h-48v-32h-60v32h-48z" fill="#9fb2bd"/>
+  <path d="M340 376v-74h120v74" fill="none" stroke="#eaf0f2" stroke-width="14"/>
+  <circle cx="400" cy="198" r="45" fill="#c4d1d7"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#55717f">GusiiHub Marketplace</text>
+</svg>

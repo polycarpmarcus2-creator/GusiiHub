@@ -97,13 +97,18 @@ function getMenuGroups(user, currentPage = '') {
     if (!user) {
         return [{
             title: null,
-            links: [['index.html', 'Home', 'fa-house'], ['about.html', 'About GusiiHub', 'fa-circle-info'], ['contact.html', 'Contact us', 'fa-envelope'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['login.html', 'Log in', 'fa-right-to-bracket'], ['register.html', 'Create an account', 'fa-user-plus']]
+            links: [['index.html', 'Home', 'fa-house'], ['marketplace.html', 'Marketplace', 'fa-store'], ['about.html', 'About GusiiHub', 'fa-circle-info'], ['contact.html', 'Contact us', 'fa-envelope'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['login.html', 'Log in', 'fa-right-to-bracket'], ['register.html', 'Create an account', 'fa-user-plus']]
         }];
     }
 
-    const generalLinks = [['index.html', 'Home', 'fa-house'], ['about.html', 'About GusiiHub', 'fa-circle-info'], ['contact.html', 'Contact us', 'fa-envelope'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']];
+    const generalLinks = [['index.html', 'Home', 'fa-house'], ['marketplace.html', 'Marketplace', 'fa-store'], ['about.html', 'About GusiiHub', 'fa-circle-info'], ['contact.html', 'Contact us', 'fa-envelope'], ['mission.html', 'Mission of GusiiHub', 'fa-handshake-angle'], ['favourites.html', 'My favourites', 'fa-heart']];
     if (user.role === 'admin') generalLinks.splice(generalLinks.findIndex(([href]) => href === 'mission.html'), 1);
     const groups = [{ title: null, links: generalLinks }];
+
+    groups.push({
+        title: 'Marketplace',
+        links: [['marketplace-sell.html', 'Sell an item', 'fa-circle-plus'], ['my-marketplace.html', 'My items', 'fa-box-open']]
+    });
 
     if (user.role === 'landlord') {
         groups.push({
@@ -120,7 +125,8 @@ function getMenuGroups(user, currentPage = '') {
             ['admin-users.html', 'Users', 'fa-users'],
             ['admin-ads.html', 'Ads', 'fa-bullhorn'],
             ['admin-registrations.html', 'Registrations', 'fa-clipboard-check'],
-            ['admin-contact.html', 'Contact messages', 'fa-envelope']
+            ['admin-contact.html', 'Contact messages', 'fa-envelope'],
+            ['admin-marketplace.html', 'Marketplace review', 'fa-store']
         ];
         if (!currentPage.startsWith('admin-')) {
             adminLinks.push(['admin-mission.html', 'Mission of GusiiHub', 'fa-handshake-angle']);

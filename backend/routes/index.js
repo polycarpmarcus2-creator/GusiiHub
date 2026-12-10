@@ -15,6 +15,7 @@ import lookupRoutes from './lookups.routes.js';
 import dashboardRoutes from './dashboards.routes.js';
 import missionRoutes from './mission.routes.js';
 import contactRoutes from './contact.routes.js';
+import marketplaceRoutes from './marketplace.routes.js';
 
 const router = Router();
 
@@ -32,6 +33,7 @@ router.use('/ads', adRoutes);
 router.use('/admin', adminRoutes);
 router.use('/mission', missionRoutes);
 router.use('/contact', contactRoutes);
+router.use('/marketplace', marketplaceRoutes);
 
 router.use('/', lookupRoutes);
 router.use('/', dashboardRoutes);

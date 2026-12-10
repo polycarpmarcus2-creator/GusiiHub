@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell an item | GusiiHub Marketplace</title><meta name="robots" content="noindex, nofollow">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('gusiihub-theme') === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }</script>
+    <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header id="navbar-root"></header>
+    <main class="page page-narrow marketplace-sell-page">
+        <a class="back-link" href="marketplace.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Marketplace</a>
+        <section class="form-card marketplace-form-card">
+            <span class="about-kicker">List something for sale</span><h1 class="page-title">Sell an item</h1>
+            <p class="muted">Your item will be reviewed by GusiiHub before it appears publicly. You can upload one or two photos, each up to 5 MB.</p>
+            <form id="marketplace-sell-form" class="marketplace-sell-form">
+                <div class="field"><label for="item-name">Item name</label><input id="item-name" name="item_name" maxlength="140" required placeholder="e.g. Study desk"></div>
+                <div class="form-grid">
+                    <div class="field"><label for="item-category">Category</label><select id="item-category" name="category" required><option value="">Choose a category</option><option value="electronics">Electronics</option><option value="furniture">Furniture</option><option value="clothing">Clothing</option><option value="books">Books</option><option value="appliances">Appliances</option><option value="beauty">Beauty</option><option value="other">Other</option></select></div>
+                    <div class="field"><label for="item-price">Price (KSh)</label><input id="item-price" name="price" type="number" min="0" step="1" required placeholder="e.g. 2500"></div>
+                </div>
+                <div class="field"><label for="item-location">Location</label><input id="item-location" name="location" maxlength="160" required placeholder="e.g. Kisii town, Nyanchwa"></div>
+                <div class="field"><label for="item-description">Description</label><textarea id="item-description" name="description" rows="4" minlength="10" maxlength="2000" required placeholder="Describe the condition and any useful details."></textarea></div>
+                <div class="form-grid">
+                    <div class="field"><label for="seller-name">Your name</label><input id="seller-name" name="seller_name" maxlength="120" required></div>
+                    <div class="field"><label for="seller-phone">Contact phone / WhatsApp</label><input id="seller-phone" name="contact_phone" type="tel" maxlength="40" required placeholder="+254…"></div>
+                </div>
+                <div class="field"><label for="item-photos">Item photos (1–2)</label><input id="item-photos" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required><small>JPG, PNG, or WebP. Each photo must be 5 MB or smaller.</small></div>
+                <div id="marketplace-photo-preview" class="marketplace-photo-preview" aria-live="polite"></div>
+                <p id="marketplace-sell-status" class="form-status" role="status" aria-live="polite"></p>
+                <button id="marketplace-submit" class="button" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit for review</button>
+            </form>
+        </section>
+    </main>
+    <script type="module" src="js/pages/marketplace-sell.js"></script>
+</body>
+</html>
