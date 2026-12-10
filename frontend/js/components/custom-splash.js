@@ -2,7 +2,11 @@
     const splash = document.getElementById("custom-splash");
     if (!splash) return;
 
-    const removeSplash = () => splash.remove();
+    const removeSplash = () => {
+        splash.remove();
+        document.body.classList.remove("has-custom-splash");
+        document.body.classList.add("splash-complete");
+    };
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let shownThisSession = false;
     try {

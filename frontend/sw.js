@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'gusiihub-shell-v4';
+const SHELL_CACHE = 'gusiihub-shell-v5';
 const DATA_CACHE = 'gusiihub-public-listings-v1';
 const ASSET_CACHE = 'gusiihub-assets-v3';
 const API_ORIGIN = 'https://gusiihub-backend.onrender.com';

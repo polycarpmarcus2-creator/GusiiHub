@@ -1,3 +1,11 @@
+body.has-custom-splash {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+body.splash-complete { animation: none; }
+
 #custom-splash {
     position: fixed;
     inset: 0;
@@ -31,7 +39,8 @@
     position: absolute;
     width: min(240px, 68vw);
     aspect-ratio: 1;
-    border: 24px solid #d9534f;
+    border: 24px solid transparent;
+    background: linear-gradient(#1c1c1c, #1c1c1c) padding-box, linear-gradient(135deg, #ffd166, #9b5de5) border-box;
     border-radius: 50%;
     animation: ringCollapse 750ms cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
 }
@@ -41,7 +50,7 @@
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #d9534f;
+    background: #ffd166;
     animation: dotPop 750ms ease-in forwards;
 }
 
@@ -71,9 +80,12 @@
 .bubble {
     position: absolute;
     border-radius: 50%;
-    background: #d9534f;
+    background: #ffd166;
     opacity: 0;
 }
+
+.b2, .b4 { background: #9b5de5; }
+.b3, .b5 { background: #d8b4ff; }
 
 .b1 { width: 18px; height: 18px; --tx: -115px; --ty: -45px; animation: splashBurst 900ms ease-out 720ms forwards; }
 .b2 { width: 10px; height: 10px; --tx: 55px; --ty: -85px; animation: splashBurst 900ms ease-out 750ms forwards; }
@@ -85,7 +97,7 @@
     position: absolute;
     opacity: 0;
     font-size: 16px;
-    filter: sepia(1) saturate(5) hue-rotate(-30deg);
+    filter: drop-shadow(0 2px 8px rgba(155, 93, 229, 0.75));
 }
 
 .i1 { --tx: -65px; --ty: -15px; animation: splashBurst 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 780ms forwards; }
