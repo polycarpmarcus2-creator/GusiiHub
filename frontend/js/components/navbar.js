@@ -6,6 +6,8 @@ import { registerPWA } from '../pwa.js';
 
 let menuButton = null;
 let menuPanel = null;
+let sharePanel = null;
+let shareButton = null;
 let listenersReady = false;
 let menuCloseTimer = null;
 const THEME_STORAGE_KEY = 'gusiihub-theme';
@@ -45,6 +47,70 @@ function createThemeToggle() {
     return button;
 }
 
+function setShareOpen(open) {
+    if (!sharePanel || !shareButton) return;
+    sharePanel.hidden = !open;
+    shareButton.setAttribute('aria-expanded', String(open));
+}
+
+function createShareControl() {
+    shareButton = el('button', {
+        className: 'share-button',
+        attrs: { type: 'button', 'aria-label': 'Share GusiiHub', 'aria-expanded': 'false', 'aria-controls': 'gusii-share-options', title: 'Share GusiiHub' }
+    }, [el('i', { className: 'fa-solid fa-share-nodes', attrs: { 'aria-hidden': 'true' } }), el('span', { text: 'Share' })]);
+
+    sharePanel = el('div', { className: 'share-panel', attrs: { id: 'gusii-share-options', role: 'group', 'aria-label': 'Share GusiiHub' } });
+    sharePanel.hidden = true;
+    const shareUrl = new URL('/', window.location.origin).href;
+    const shareText = 'Find a home in Kisii with GusiiHub';
+    const encodedUrl = encodeURIComponent(shareUrl);
+    const encodedText = encodeURIComponent(`${shareText} ${shareUrl}`);
+
+    for (const [label, icon, href] of [
+        ['WhatsApp', 'fa-brands fa-whatsapp', `https://wa.me/?text=${encodedText}`],
+        ['Telegram', 'fa-brands fa-telegram', `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(shareText)}`],
+        ['Facebook', 'fa-brands fa-facebook', `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`],
+        ['X', 'fa-brands fa-x-twitter', `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodedUrl}`]
+    ]) {
+        sharePanel.append(el('a', { className: 'share-option', attrs: { href, target: '_blank', rel: 'noopener noreferrer' } }, [
+            el('i', { className: icon, attrs: { 'aria-hidden': 'true' } }), label
+        ]));
+    }
+
+    const copyButton = el('button', { className: 'share-option', attrs: { type: 'button' } }, [
+        el('i', { className: 'fa-solid fa-link', attrs: { 'aria-hidden': 'true' } }), 'Copy app link'
+    ]);
+    copyButton.addEventListener('click', async () => {
+        try {
+            if (!navigator.clipboard?.writeText) {
+                window.prompt('Copy the GusiiHub link:', shareUrl);
+                return;
+            }
+            await navigator.clipboard.writeText(shareUrl);
+            copyButton.lastChild.textContent = 'Link copied';
+            window.setTimeout(() => { copyButton.lastChild.textContent = 'Copy app link'; }, 1800);
+        } catch {
+            window.prompt('Copy the GusiiHub link:', shareUrl);
+        }
+    });
+    sharePanel.append(copyButton);
+
+    shareButton.addEventListener('click', async () => {
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: 'GusiiHub', text: shareText, url: shareUrl });
+                setShareOpen(false);
+                return;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+            }
+        }
+        setShareOpen(sharePanel.hidden);
+    });
+
+    return el('div', { className: 'share-control' }, [shareButton, sharePanel]);
+}
+
 function setMenuOpen(open) {
     if (!menuPanel || !menuButton) return;
 
@@ -80,16 +146,20 @@ function setupGlobalListeners() {
     document.addEventListener('click', (event) => {
         const clickedInside = menuPanel && menuButton
             && (menuPanel.contains(event.target) || menuButton.contains(event.target));
+        const clickedInsideShare = sharePanel && shareButton
+            && (sharePanel.contains(event.target) || shareButton.contains(event.target));
 
         if (!clickedInside) {
             closeMenu();
         }
+        if (!clickedInsideShare) setShareOpen(false);
     });
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             menuButton?.focus();
             closeMenu();
+            setShareOpen(false);
         }
     });
 }
@@ -226,7 +296,7 @@ function drawNavbar(root, user) {
             ]),
             el('span', { className: 'brand-hub', text: 'Hub' })
         ]),
-        el('div', { className: 'nav-actions' }, [createThemeToggle(), menuWrapper])
+        el('div', { className: 'nav-actions' }, [createShareControl(), createThemeToggle(), menuWrapper])
     ]);
 
     root.append(nav);

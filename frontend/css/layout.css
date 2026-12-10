@@ -21,6 +21,58 @@
     gap: 10px;
 }
 
+.share-control { position: relative; }
+.share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.share-button:hover, .share-button:focus-visible { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+.share-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1100;
+    display: grid;
+    width: 220px;
+    gap: 3px;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+.share-panel[hidden] { display: none; }
+.share-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--color-text);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+.share-option:hover, .share-option:focus-visible { background: var(--color-background); }
+.share-option i { width: 18px; color: var(--color-primary); text-align: center; }
+
 .nav-brand {
     font-size: 22px;
     font-weight: bold;
@@ -327,6 +379,11 @@ html.page-is-leaving body {
 .property-card:hover,
 .stat-card:hover {
     transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .share-button { width: 40px; padding: 8px; }
+    .share-button span { display: none; }
 }
 
 .button {
