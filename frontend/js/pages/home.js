@@ -182,7 +182,14 @@ async function loadListingTypes() {
 }
 
 function applyAiFilters(filters) {
-    areaInput.value = filters.area || '';
+    const aiArea = filters.area || '';
+    const matchedArea = Array.from(areaInput.options).find(option => option.value.toLowerCase() === aiArea.toLowerCase());
+    if (aiArea && !matchedArea) {
+        const option = new Option(aiArea, aiArea);
+        option.dataset.aiArea = 'true';
+        areaInput.add(option);
+    }
+    areaInput.value = matchedArea?.value || aiArea;
     typeSelect.value = filters.type_id ? String(filters.type_id) : '';
     minRentInput.value = filters.min_rent ?? '';
     maxRentInput.value = filters.max_rent ?? '';
@@ -235,6 +242,7 @@ aiSearchForm.addEventListener('submit', searchWithAi);
 
 resetButton.addEventListener('click', () => {
     filterForm.reset();
+    areaInput.querySelectorAll('option[data-ai-area="true"]').forEach(option => option.remove());
     aiSearchForm.reset();
     aiExtraFilters = {};
     aiStatusFilter = null;

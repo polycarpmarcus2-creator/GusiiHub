@@ -40,7 +40,7 @@
     transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 .share-button:hover, .share-button:focus-visible { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
-.share-button > i { color: var(--color-brand-gold); }
+.share-button > i { color: var(--color-header-icon-gold); }
 .share-panel {
     position: absolute;
     top: calc(100% + 10px);
@@ -174,7 +174,7 @@ html.page-is-leaving body {
     background: rgba(255, 255, 255, 0.22);
     transform: translateY(-1px);
 }
-.theme-toggle > i { color: var(--color-brand-purple); }
+.theme-toggle > i { color: var(--color-header-icon-purple); }
 
 .theme-toggle:focus-visible {
     outline: 2px solid #ffffff;
@@ -332,7 +332,7 @@ html.page-is-leaving body {
 
 .menu-button .fa-solid {
     font-size: 14px;
-    color: var(--color-brand-gold);
+    color: var(--color-header-icon-gold);
 }
 
 .menu-icon {

@@ -37,7 +37,16 @@
 
                 <div class="field">
                     <label for="property-area">Area</label>
-                    <input id="property-area" type="text" required placeholder="e.g. Nyanchwa">
+                    <select id="property-area" required>
+                        <option value="" disabled selected>Select an area</option>
+                        <optgroup label="Around Kisii University">
+                            <option>Gekomu</option><option>Mwembe</option><option>Mwembe Tayari</option><option>Kisumu Ndogo</option><option>Galilaya</option><option>Minyinkwa</option><option>Isana</option><option>Nyamage</option><option>Kiamabundu</option><option>Bochura</option><option>Chache</option>
+                        </optgroup>
+                        <optgroup label="Kisii Town and suburbs">
+                            <option>Kisii CBD</option><option>Milimani</option><option>Nyanchwa</option><option>Jogoo</option><option>Daraja Mbili</option><option>Daraja Moja</option><option>Nyamataro</option><option>Egesa</option><option>Nyankongo</option><option>Denmark</option><option>Ufanisi</option><option>Menyinkwa</option><option>Getare</option><option>Botori</option><option>Bosongo</option><option>Capital Hill</option>
+                        </optgroup>
+                        <optgroup label="Outskirts"><option>Bobaracho</option></optgroup>
+                    </select>
                 </div>
 
                 <div class="field field-wide">

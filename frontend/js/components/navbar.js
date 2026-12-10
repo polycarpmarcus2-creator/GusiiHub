@@ -290,7 +290,7 @@ function drawNavbar(root, user) {
             className: 'nav-brand',
             attrs: { href: 'index.html', 'aria-label': 'GusiiHub home' }
         }, [
-            el('img', { className: 'nav-brand-logo', attrs: { src: '/assets/icons/gusiihub-192.png', alt: '' } }),
+            el('img', { className: 'nav-brand-logo', attrs: { src: '/assets/icons/gusiihub-512.png', alt: '' } }),
             el('span', { className: 'nav-brand-name' }, [
                 el('span', { className: 'brand-gusii', text: 'Gusii' }),
                 el('span', { className: 'brand-hub', text: 'Hub' })
