@@ -1020,3 +1020,19 @@
     .marketplace-review-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 360px) { .marketplace-grid { grid-template-columns: 1fr; } }
+.pwa-offline-banner {
+    position: sticky;
+    z-index: 900;
+    top: 0;
+    padding: 10px 16px;
+    color: #fff;
+    background: #8a4b08;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+.pwa-offline-banner[hidden] { display: none; }
+.pwa-offline-banner.pwa-back-online { background: #087f5b; }
+.offline-page { padding-top: 12vh; text-align: center; }
+.offline-mark { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 24px; color: #fff; background: var(--color-primary); font-size: 32px; }
+.offline-page .button { display: inline-flex; margin-top: 12px; text-decoration: none; }

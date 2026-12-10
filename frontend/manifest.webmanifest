@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "GusiiHub — Kisii Homes & Marketplace",
+  "short_name": "GusiiHub",
+  "description": "Find verified homes and discover local marketplace items around Kisii.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#1f4e78",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    { "src": "/assets/icons/gusiihub-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icons/gusiihub-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

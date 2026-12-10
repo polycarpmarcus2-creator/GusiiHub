@@ -2,6 +2,7 @@ import { el, clear } from '../utils/dom.js';
 import { installNavigationTransitions, navigateWithTransition } from '../utils/navigation.js';
 import { getToken, getUser, setUser, clearSession } from '../utils/storage.js';
 import { fetchMe } from '../api/auth.api.js';
+import { registerPWA } from '../pwa.js';
 
 let menuButton = null;
 let menuPanel = null;
@@ -233,6 +234,7 @@ function drawNavbar(root, user) {
 }
 
 export async function renderNavbar() {
+    registerPWA();
     const root = document.getElementById('navbar-root');
 
     if (!root) {
